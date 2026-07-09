@@ -1,0 +1,76 @@
+name: Deploy to Server
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            tesseract-ocr \
+            libtesseract-dev \
+            libleptonica-dev
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          printf "%s" "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Build Go binaries
+        run: |
+          GOOS=linux GOARCH=amd64 go build -o backend ./cmd/server/
+          GOOS=linux GOARCH=amd64 go build -o migrate ./db/migrate/
+
+      - name: Ensure remote tmp directory exists
+        run: |
+          ssh -i ~/.ssh/id_rsa ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+          "mkdir -p /home/${{ secrets.SSH_USER }}/tmp"
+
+      - name: Upload binaries
+        run: |
+          scp -i ~/.ssh/id_rsa backend \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USER }}/tmp/
+
+          scp -i ~/.ssh/id_rsa migrate \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USER }}/tmp/
+
+      - name: Deploy on server
+        run: |
+          ssh -i ~/.ssh/id_rsa ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+
+          echo "Deploying..."
+
+          rm -f ~/backend ~/migrate
+
+          mv ~/tmp/backend ~/
+          mv ~/tmp/migrate ~/
+
+          chmod +x ~/backend ~/migrate
+
+          echo "Running migrations..."
+          ./migrate
+
+          echo "Restarting services..."
+          sudo systemctl restart backend
+          sudo systemctl restart nginx
+
+          echo "Deployment complete."
+
+          EOF

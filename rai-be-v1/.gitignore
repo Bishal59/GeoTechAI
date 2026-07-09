@@ -1,0 +1,8 @@
+.idea
+.env
+golang-base
+.idea/
+tmp/
+data/*
+media/
+uploads/

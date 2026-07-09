@@ -1,0 +1,93 @@
+syntax = "proto3";
+
+package chatgpt;
+
+option go_package = "github.com/Swetraj/golang-base/api/proto;chatgptpb";
+
+service ChatGPTService {
+  rpc GetResponse (ChatGPTRequest) returns (ChatGPTReply);
+}
+
+message ChatGPTRequest {
+  string file_id = 1;
+  string prompt = 2;
+}
+
+message ChatGPTReply {
+  repeated Finding findings = 1;;
+}
+
+message Finding {
+  string id = 1;                 // e.g., "IR-1"
+  string category = 2;           // e.g., "incorrect_reference"
+  string title = 3;
+  string description = 4;
+  Severity severity = 5;
+
+  repeated StandardRef standards = 6;
+  string recommendation = 7;
+
+  Evidence evidence = 8;
+  Annotation annotation = 9;
+
+  string auto_number = 10;       // e.g., "IR-1"
+  double confidence = 11;        // 0..1
+}
+
+message StandardRef {
+  string code = 1;               // e.g., "AS 1100"
+  // JSON has null sometimes; in proto3, omit when unknown/not provided.
+  // If you *must* preserve explicit null vs missing, use google.protobuf.Value instead. [web:15]
+  string clause = 2;             // e.g., "2.3.1" (leave unset if null)
+  string note = 3;
+}
+
+message Evidence {
+  string text_anchor = 1;
+}
+
+message Annotation {
+  Shape shape = 1;
+  AnnotationStyle style = 2;
+  Geometry geometry = 3;
+  Units units = 4;
+  CoordSpace coord_space = 5;
+}
+
+message AnnotationStyle {
+  string stroke_color = 1; // e.g., "#D32F2F"
+  string fill_color = 2;   // e.g., "#D32F2F"
+  double stroke_width = 3;
+  double opacity = 4;
+}
+
+message Geometry {
+  double x = 1;
+  double y = 2;
+  double w = 3;
+  double h = 4;
+}
+
+enum Severity {
+  SEVERITY_UNSPECIFIED = 0;
+  LOW = 1;
+  MEDIUM = 2;
+  HIGH = 3;
+}
+
+enum Shape {
+  SHAPE_UNSPECIFIED = 0;
+  RECT = 1;
+}
+
+enum Units {
+  UNITS_UNSPECIFIED = 0;
+  NORMALIZED = 1;
+  PIXELS = 2;
+}
+
+enum CoordSpace {
+  COORD_SPACE_UNSPECIFIED = 0;
+  IMAGE_USER_SPACE_BOTTOM_LEFT = 1;
+  IMAGE_USER_SPACE_TOP_LEFT = 2;
+}

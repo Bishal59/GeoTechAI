@@ -1,0 +1,47 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capability for the main window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-close",
+    "core:window:allow-create",
+    "core:window:allow-destroy",
+    "core:webview:allow-create-webview-window",
+    "core:webview:allow-create-webview",
+    "opener:default",
+    "fs:default",
+    "fs:allow-write-file",
+    "dialog:default",
+    {
+      "identifier": "http:default",
+      "allow": [
+        {
+          "url": "https://reviewsai.com.au",
+          "timeout": 300,
+          "connectTimeout": 10,
+          "keepAliveIdleTimeout": 300,
+          "keepAliveTimeout": 300
+        },
+        {
+          "url": "http://localhost:4000"
+        }
+      ],
+      "deny": [
+        {
+          "url": "https://private.tauri.app"
+        }
+      ]
+    },
+    {
+      "identifier": "fs:scope",
+      "allow": [
+        {
+          "path": "**/*"
+        }
+      ]
+    },
+    "websocket:default"
+  ]
+}
