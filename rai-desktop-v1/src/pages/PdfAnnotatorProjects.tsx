@@ -172,7 +172,7 @@ export default function PdfAnnotatorProjects() {
               <Brain className="h-6 w-6" />
             </div>
             <div>
-              <span className="text-xl font-bold">Review AI</span>
+              <span className="text-xl font-bold">Geotech AI</span>
               <div className="-mt-1 text-xs text-muted-foreground">
                 Markup Assistant
               </div>

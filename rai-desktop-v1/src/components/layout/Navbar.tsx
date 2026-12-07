@@ -139,7 +139,7 @@ export default function Navbar() {
         >
           <img
             src="/app/logo.png"
-            alt="Review AI Logo"
+            alt="Geotech AI Logo"
             className="h-40 w-40 object-contain"
           />
         </div>
@@ -180,7 +180,7 @@ export default function Navbar() {
           >
             <DropdownMenuLabel className="px-2.5 py-2">
               <p className="text-sm font-semibold text-white truncate capitalize">
-                {user?.full_name || "Review AI User"}
+                {user?.full_name || "Geotech AI User"}
               </p>
               <p className="text-xs text-muted-foreground truncate mt-0.5 font-medium">
                 {user?.email}

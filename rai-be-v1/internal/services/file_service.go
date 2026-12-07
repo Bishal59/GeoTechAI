@@ -268,13 +268,25 @@ func (f *fileService) CreateFile(
 		return nil, errors.New("unauthorized to add file to this folder")
 	}
 
+	standardsJSON := "[]"
+	if assetStandards, coreStandards, stdErr := f.CollectStandards(folder.Domain, fileReq.System, fileReq.Asset); stdErr == nil {
+		combined := append([]string{}, coreStandards...)
+		combined = append(combined, assetStandards...)
+		if b, marshalErr := json.Marshal(dedupeStrings(combined)); marshalErr == nil {
+			standardsJSON = string(b)
+		}
+	} else {
+		log.Println("failed to collect standards:", stdErr)
+	}
+
 	file := &model.File{
-		Name:     fileReq.Name,
-		System:   fileReq.System,
-		Asset:    fileReq.Asset,
-		Path:     fileReq.Path,
-		Type:     constants.TaskDesignReview,
-		FolderID: folder.ID,
+		Name:      fileReq.Name,
+		System:    fileReq.System,
+		Asset:     fileReq.Asset,
+		Path:      fileReq.Path,
+		Type:      constants.TaskDesignReview,
+		FolderID:  folder.ID,
+		Standards: standardsJSON,
 	}
 
 	err = f.repo.Create(ctx, file)
@@ -371,6 +383,20 @@ func (f *fileService) GetPaginatedFileByUser(
 	ctx context.Context, userId uint, page, limit int,
 ) (pagination.PaginateResult, error) {
 	return f.repo.GetPaginatedByUser(ctx, userId, page, limit)
+}
+
+// dedupeStrings returns s with duplicate entries removed, preserving first-seen order.
+func dedupeStrings(s []string) []string {
+	seen := make(map[string]struct{}, len(s))
+	out := make([]string, 0, len(s))
+	for _, v := range s {
+		if _, ok := seen[v]; ok {
+			continue
+		}
+		seen[v] = struct{}{}
+		out = append(out, v)
+	}
+	return out
 }
 
 func (f *fileService) CollectStandards(targetDomain, targetSystem, targetAsset string) ([]string, []string, error) {

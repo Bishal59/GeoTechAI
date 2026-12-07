@@ -572,16 +572,64 @@ type assessmentRequirementItem struct {
 	Description string `json:"description"`
 }
 
-func extractAssessmentRequirementsFromAI(proposedDevelopment string) ([]assessmentRequirementItem, error) {
+func reportChatModelCandidates() []openai.ChatModel {
+	if override := strings.TrimSpace(os.Getenv("OPENAI_CHAT_MODEL")); override != "" {
+		return []openai.ChatModel{
+			openai.ChatModel(override),
+			openai.ChatModelGPT4_1_2025_04_14,
+			openai.ChatModelGPT4o,
+		}
+	}
+
+	return []openai.ChatModel{
+		openai.ChatModelGPT4_1_2025_04_14,
+		openai.ChatModelGPT4o,
+	}
+}
+
+func isModelNotFoundError(err error) bool {
+	if err == nil {
+		return false
+	}
+
+	msg := strings.ToLower(err.Error())
+	return strings.Contains(msg, "model_not_found") ||
+		strings.Contains(msg, "deprecated") ||
+		(strings.Contains(msg, "model `") && strings.Contains(msg, "has been deprecated"))
+}
+
+func chatCompletionWithFallback(ctx context.Context, label string, messages []openai.ChatCompletionMessageParamUnion) (*openai.ChatCompletion, error) {
 	client := config.NewChatGPTClient()
 
+	var lastErr error
+	for i, model := range reportChatModelCandidates() {
+		resp, err := client.Chat.Completions.New(ctx, openai.ChatCompletionNewParams{
+			Model:    model,
+			Messages: messages,
+		})
+		if err == nil {
+			if i > 0 {
+				log.Printf("[%s] fell back to OpenAI model=%s", label, model)
+			}
+			return resp, nil
+		}
+
+		lastErr = err
+		if !isModelNotFoundError(err) {
+			return nil, err
+		}
+
+		log.Printf("[%s] OpenAI model unavailable model=%s: %v", label, model, err)
+	}
+
+	return nil, lastErr
+}
+
+func extractAssessmentRequirementsFromAI(proposedDevelopment string) ([]assessmentRequirementItem, error) {
 	prompt := prompts.ExtractAssessmentRequirementsPrompt(proposedDevelopment)
 	// fmt.Println("This is the full prompt sent to AI to extract the accessment requirements", prompt)
-	resp, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model: openai.ChatModelGPT5ChatLatest,
-		Messages: []openai.ChatCompletionMessageParamUnion{
-			openai.UserMessage(prompt),
-		},
+	resp, err := chatCompletionWithFallback(context.Background(), "assessment", []openai.ChatCompletionMessageParamUnion{
+		openai.UserMessage(prompt),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("openai call failed: %w", err)
@@ -683,17 +731,12 @@ type ProjectFieldSuggestions struct {
 // extractFieldsAndSummary does a single AI call for small docs (<20 pages).
 // Returns both the compressed summary and all prefill fields in one shot.
 func extractFieldsAndSummary(text string) (*ProjectFieldSuggestions, error) {
-	client := config.NewChatGPTClient()
-
 	prompt := prompts.ExtractFieldsAndSummaryPrompt(text)
 
 	fmt.Printf("[PROPOSAL] combined extract+summary call (%d chars)\n", len(text))
 
-	resp, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model: openai.ChatModelGPT5ChatLatest,
-		Messages: []openai.ChatCompletionMessageParamUnion{
-			openai.UserMessage(prompt),
-		},
+	resp, err := chatCompletionWithFallback(context.Background(), "proposal-combined", []openai.ChatCompletionMessageParamUnion{
+		openai.UserMessage(prompt),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("openai call failed: %w", err)
@@ -718,17 +761,12 @@ func extractFieldsAndSummary(text string) (*ProjectFieldSuggestions, error) {
 }
 
 func extractProjectFieldsFromProposal(text string) (*ProjectFieldSuggestions, error) {
-	client := config.NewChatGPTClient()
-
 	prompt := prompts.ExtractProjectFieldsPrompt(text)
 
 	fmt.Printf("[PROPOSAL FIELDS] sending text to OpenAI (%d chars)\n", len(text))
 
-	resp, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model: openai.ChatModelGPT5ChatLatest,
-		Messages: []openai.ChatCompletionMessageParamUnion{
-			openai.UserMessage(prompt),
-		},
+	resp, err := chatCompletionWithFallback(context.Background(), "proposal-fields", []openai.ChatCompletionMessageParamUnion{
+		openai.UserMessage(prompt),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("openai call failed: %w", err)
@@ -991,8 +1029,6 @@ func (s *reportService) CreateProject(ctx context.Context, input CreateProjectIn
 
 // extractTopicsFromAI sends template text to GPT-4o and returns structured topics
 func extractTopicsFromAI(text string, templateExists bool) ([]topicItem, error) {
-	client := config.NewChatGPTClient()
-
 	prompt := ""
 	if templateExists {
 		prompt = prompts.ExtractTopicsPrompt(text)
@@ -1000,11 +1036,8 @@ func extractTopicsFromAI(text string, templateExists bool) ([]topicItem, error) 
 		prompt = prompts.ExtractTopicsPromptForNoTemplateCase(text)
 	}
 
-	resp, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model: openai.ChatModelGPT5ChatLatest,
-		Messages: []openai.ChatCompletionMessageParamUnion{
-			openai.UserMessage(prompt),
-		},
+	resp, err := chatCompletionWithFallback(context.Background(), "topics", []openai.ChatCompletionMessageParamUnion{
+		openai.UserMessage(prompt),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("openai call failed: %w", err)
@@ -1241,15 +1274,10 @@ func chunkText(text string, wordLimit int) []string {
 }
 
 func summarizeChunk(chunk string, chunkIndex, totalChunks, totalWords int) (string, error) {
-	client := config.NewChatGPTClient()
-
 	prompt := prompts.SummarizeChunkPrompt(chunk, chunkIndex, totalChunks, totalWords)
 
-	resp, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model: openai.ChatModelGPT5ChatLatest,
-		Messages: []openai.ChatCompletionMessageParamUnion{
-			openai.UserMessage(prompt),
-		},
+	resp, err := chatCompletionWithFallback(context.Background(), "chunk-summary", []openai.ChatCompletionMessageParamUnion{
+		openai.UserMessage(prompt),
 	})
 	if err != nil {
 		return "", fmt.Errorf("openai chunk call failed: %w", err)
@@ -1259,17 +1287,12 @@ func summarizeChunk(chunk string, chunkIndex, totalChunks, totalWords int) (stri
 }
 
 func mergeSummaries(summaries []string) (string, error) {
-	client := config.NewChatGPTClient()
-
 	combined := strings.Join(summaries, "\n---\n")
 
 	prompt := prompts.MergeSummariesPrompt(combined)
 
-	resp, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model: openai.ChatModelGPT5ChatLatest,
-		Messages: []openai.ChatCompletionMessageParamUnion{
-			openai.UserMessage(prompt),
-		},
+	resp, err := chatCompletionWithFallback(context.Background(), "summary-merge", []openai.ChatCompletionMessageParamUnion{
+		openai.UserMessage(prompt),
 	})
 	if err != nil {
 		return "", fmt.Errorf("openai merge call failed: %w", err)
@@ -1894,15 +1917,10 @@ func renderLabTablesHTML(records []*LabRecord) string {
 }
 
 func generateAllSectionsFromAI(projectContext string, topicListJSON string, writingStyleProfile string) ([]sectionResult, error) {
-	client := config.NewChatGPTClient()
-
 	prompt := prompts.GenerateAllSectionsPrompt(projectContext, string(topicListJSON), writingStyleProfile)
 
-	resp, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model: openai.ChatModelGPT5ChatLatest,
-		Messages: []openai.ChatCompletionMessageParamUnion{
-			openai.UserMessage(prompt),
-		},
+	resp, err := chatCompletionWithFallback(context.Background(), "report-sections", []openai.ChatCompletionMessageParamUnion{
+		openai.UserMessage(prompt),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("openai call failed: %w", err)
@@ -2398,7 +2416,6 @@ func (s *reportService) GenerateWritingStyleProfile(
 }
 
 func generateWritingStyleProfileText(text string) (string, error) {
-	client := config.NewChatGPTClient()
 
 	prompt := fmt.Sprintf(`
 You are a writing style compiler.
@@ -2626,15 +2643,9 @@ REPORTS:
 
 %s
 `, text)
-	resp, err := client.Chat.Completions.New(
-		context.Background(),
-		openai.ChatCompletionNewParams{
-			Model: openai.ChatModelGPT5ChatLatest,
-			Messages: []openai.ChatCompletionMessageParamUnion{
-				openai.UserMessage(prompt),
-			},
-		},
-	)
+	resp, err := chatCompletionWithFallback(context.Background(), "writing-style", []openai.ChatCompletionMessageParamUnion{
+		openai.UserMessage(prompt),
+	})
 
 	if err != nil {
 		return "", fmt.Errorf("openai call failed: %w", err)

@@ -137,10 +137,10 @@ func (r *reportRepo) GetReportSettingsByUserID(ctx context.Context, userID uint)
 func (r *reportRepo) GetProjectByFilePath(ctx context.Context, path string) (*model.Project, error) {
 	var project model.Project
 
-	// Check proposal and template file paths directly on the project
+	// Check proposal, template, and site image file paths directly on the project
 	err := r.db.WithContext(ctx).Preload("SupportingFiles").Where(
-		"proposal_file_path = ? OR template_file_path = ?",
-		path, path,
+		"proposal_file_path = ? OR template_file_path = ? OR site_image_path = ?",
+		path, path, path,
 	).First(&project).Error
 
 	if err == nil {

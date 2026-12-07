@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+uploads
+media
+blog/media
+tmp
+*.log
+*.exe

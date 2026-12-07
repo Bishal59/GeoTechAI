@@ -30,6 +30,7 @@ type File struct {
 	Output   string     // JSON serialized AI analysis/review results
 	System   string     // AI system used for analysis
 	Asset    string     // Extracted text content or processed asset
+	Standards string    `gorm:"default:'[]'"` // JSON-serialized list of applicable AS/NZS standards (core + asset-specific) resolved for Domain/System/Asset at upload time
 	Findings []Findings // Page-by-page findings extracted from analysis
 	IsPublic bool       `gorm:"default:false"`       // Access control flag
 	Folder   Folder     `gorm:"foreignKey:FolderID"` // Parent project folder

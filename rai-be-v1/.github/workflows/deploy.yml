@@ -51,6 +51,9 @@ jobs:
           scp -i ~/.ssh/id_rsa migrate \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USER }}/tmp/
 
+          scp -i ~/.ssh/id_rsa data.json \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USER }}/tmp/
+
       - name: Deploy on server
         run: |
           ssh -i ~/.ssh/id_rsa ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
@@ -61,6 +64,7 @@ jobs:
 
           mv ~/tmp/backend ~/
           mv ~/tmp/migrate ~/
+          mv ~/tmp/data.json ~/
 
           chmod +x ~/backend ~/migrate
 

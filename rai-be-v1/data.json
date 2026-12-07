@@ -5,42 +5,175 @@
       "systems": [
         {
           "name": "Bridge and Flyovers",
-          "core_standards": ["CoreOne","CoreTwo"],
+          "core_standards": [
+            "AS 5100 (series)",
+            "AS/NZS 1170.0",
+            "AS/NZS 1170.1",
+            "AS/NZS 1170.2",
+            "AS 1170.4",
+            "AS 2159",
+            "AS 5216"
+          ],
           "assets": [
-            { "name": "Bridge over Water Body (e.g., river, creek)", "asset_standards": [] },
-            { "name": "Bridge over Railway (grade separation)", "asset_standards": [] },
-            { "name": "Viaducts", "asset_standards": ["AssetOne","AssetTwo"] },
-            { "name": "Bridge over Roadway (overpass/underpass)", "asset_standards": [] },
-            { "name": "Pedestrian Bridge (footbridge)", "asset_standards": [] },
-            { "name": "Temporary Construction Bridge", "asset_standards": [] }
+            {
+              "name": "Bridge over Water Body (e.g., river, creek)",
+              "asset_standards": [
+                "AS 3600",
+                "AS 4100"
+              ]
+            },
+            {
+              "name": "Bridge over Railway (grade separation)",
+              "asset_standards": [
+                "AS 3600",
+                "AS 4100"
+              ]
+            },
+            {
+              "name": "Viaducts",
+              "asset_standards": [
+                "AS 3600",
+                "AS 4100"
+              ]
+            },
+            {
+              "name": "Bridge over Roadway (overpass/underpass)",
+              "asset_standards": [
+                "AS 3600",
+                "AS 4100"
+              ]
+            },
+            {
+              "name": "Pedestrian Bridge (footbridge)",
+              "asset_standards": [
+                "AS 3600",
+                "AS 4100"
+              ]
+            },
+            {
+              "name": "Temporary Construction Bridge",
+              "asset_standards": [
+                "AS 3600",
+                "AS 4100"
+              ]
+            }
           ]
         },
         {
           "name": "Tunnel structure",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 1170.0",
+            "AS/NZS 1170.1",
+            "AS 1170.4",
+            "AS 3600",
+            "AS 4100",
+            "AS 4678",
+            "AS 2159",
+            "AS 5216"
+          ],
           "assets": [
-            { "name": "Tunnel Lining", "asset_standards": [] },
-            { "name": "Tunnel portal structures", "asset_standards": [] },
-            { "name": "Retaining walls", "asset_standards": [] },
-            { "name": "Tunnel cross section", "asset_standards": [] },
-            { "name": "Maintenance Walkways", "asset_standards": [] },
-            { "name": "Tunnel invert and Drainage Channel", "asset_standards": [] },
-            { "name": "Expansion Joints", "asset_standards": [] },
-            { "name": "Bearings", "asset_standards": [] },
-            { "name": "Culverts and Underdrains", "asset_standards": [] }
+            {
+              "name": "Tunnel Lining",
+              "asset_standards": []
+            },
+            {
+              "name": "Tunnel portal structures",
+              "asset_standards": [
+                "AS/NZS 1170.2"
+              ]
+            },
+            {
+              "name": "Retaining walls",
+              "asset_standards": [
+                "AS 4678"
+              ]
+            },
+            {
+              "name": "Tunnel cross section",
+              "asset_standards": []
+            },
+            {
+              "name": "Maintenance Walkways",
+              "asset_standards": [
+                "AS 1657"
+              ]
+            },
+            {
+              "name": "Tunnel invert and Drainage Channel",
+              "asset_standards": [
+                "AS/NZS 2566 (series)",
+                "AS/NZS 4058"
+              ]
+            },
+            {
+              "name": "Expansion Joints",
+              "asset_standards": []
+            },
+            {
+              "name": "Bearings",
+              "asset_standards": []
+            },
+            {
+              "name": "Culverts and Underdrains",
+              "asset_standards": [
+                "AS/NZS 2566 (series)",
+                "AS/NZS 4058",
+                "AS 3996"
+              ]
+            }
           ]
         },
         {
           "name": "Roadway and Traffic Systems",
-          "core_standards": [],
+          "core_standards": [
+            "AS 1742 (series)",
+            "AS/NZS 3845 (series)",
+            "AS/NZS 1170.2",
+            "AS 4100",
+            "AS 5216"
+          ],
           "assets": [
-            { "name": "Footpath", "asset_standards": [] },
-            { "name": "Pavement", "asset_standards": [] },
-            { "name": "Traffic Lanes and Markings", "asset_standards": [] },
-            { "name": "Signage", "asset_standards": [] },
-            { "name": "Sign Structures", "asset_standards": [] },
-            { "name": "Barriers and Guardrails", "asset_standards": [] },
-            { "name": "Emergency Lay-bys", "asset_standards": [] }
+            {
+              "name": "Footpath",
+              "asset_standards": [
+                "AS 1428.1"
+              ]
+            },
+            {
+              "name": "Pavement",
+              "asset_standards": [
+                "AS 1289 (series)",
+                "AS 1141 (series)"
+              ]
+            },
+            {
+              "name": "Traffic Lanes and Markings",
+              "asset_standards": [
+                "AS 1742 (series)"
+              ]
+            },
+            {
+              "name": "Signage",
+              "asset_standards": [
+                "AS 1742 (series)"
+              ]
+            },
+            {
+              "name": "Sign Structures",
+              "asset_standards": []
+            },
+            {
+              "name": "Barriers and Guardrails",
+              "asset_standards": [
+                "AS/NZS 3845 (series)"
+              ]
+            },
+            {
+              "name": "Emergency Lay-bys",
+              "asset_standards": [
+                "AS 1742 (series)"
+              ]
+            }
           ]
         }
       ]
@@ -50,51 +183,176 @@
       "systems": [
         {
           "name": "Station",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 1170.0",
+            "AS/NZS 1170.1",
+            "AS/NZS 1170.2",
+            "AS 1170.4",
+            "AS 3600",
+            "AS 4100",
+            "AS 5216",
+            "AS 1428.1",
+            "AS/NZS 3000"
+          ],
           "assets": [
-            { "name": "Platform", "asset_standards": [] },
-            { "name": "Ameneties Building", "asset_standards": [] },
-            { "name": "Signage", "asset_standards": [] },
-            { "name": "Access", "asset_standards": [] },
-            { "name": "Shelters and Canopies", "asset_standards": [] },
-            { "name": "Building services", "asset_standards": [] },
-            { "name": "CCTVs", "asset_standards": [] },
-            { "name": "Pedestrian Facilities", "asset_standards": [] }
+            {
+              "name": "Platform",
+              "asset_standards": []
+            },
+            {
+              "name": "Ameneties Building",
+              "asset_standards": []
+            },
+            {
+              "name": "Signage",
+              "asset_standards": []
+            },
+            {
+              "name": "Access",
+              "asset_standards": [
+                "AS 1428.1"
+              ]
+            },
+            {
+              "name": "Shelters and Canopies",
+              "asset_standards": [
+                "AS/NZS 1170.2"
+              ]
+            },
+            {
+              "name": "Building services",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "CCTVs",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "Pedestrian Facilities",
+              "asset_standards": [
+                "AS 1428.1"
+              ]
+            }
           ]
         },
         {
           "name": "Signalling and Control Systems",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 1170.2",
+            "AS 4100",
+            "AS 5216",
+            "AS/NZS 3000",
+            "AS 1657"
+          ],
           "assets": [
-            { "name": "Signal Mast", "asset_standards": [] },
-            { "name": "Signal Gantry", "asset_standards": [] },
-            { "name": "Combined overhead and signal gantry", "asset_standards": [] },
-            { "name": "Maintenance Access", "asset_standards": [] },
-            { "name": "Canopies", "asset_standards": [] },
-            { "name": "Track circuits", "asset_standards": [] },
-            { "name": "Axle Counters", "asset_standards": [] },
-            { "name": "Point Machines", "asset_standards": [] },
-            { "name": "Centralized Traffic control", "asset_standards": [] },
-            { "name": "ETCS/CBTC Systems", "asset_standards": [] }
+            {
+              "name": "Signal Mast",
+              "asset_standards": []
+            },
+            {
+              "name": "Signal Gantry",
+              "asset_standards": []
+            },
+            {
+              "name": "Combined overhead and signal gantry",
+              "asset_standards": []
+            },
+            {
+              "name": "Maintenance Access",
+              "asset_standards": [
+                "AS 1657"
+              ]
+            },
+            {
+              "name": "Canopies",
+              "asset_standards": [
+                "AS/NZS 1170.2"
+              ]
+            },
+            {
+              "name": "Track circuits",
+              "asset_standards": []
+            },
+            {
+              "name": "Axle Counters",
+              "asset_standards": []
+            },
+            {
+              "name": "Point Machines",
+              "asset_standards": []
+            },
+            {
+              "name": "Centralized Traffic control",
+              "asset_standards": []
+            },
+            {
+              "name": "ETCS/CBTC Systems",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Rail Bridge",
-          "core_standards": [],
+          "core_standards": [
+            "AS 5100 (series)",
+            "AS/NZS 1170.0",
+            "AS/NZS 1170.1",
+            "AS/NZS 1170.2",
+            "AS 1170.4",
+            "AS 3600",
+            "AS 4100",
+            "AS 2159",
+            "AS 5216"
+          ],
           "assets": [
-            { "name": "Rail Bridge over Road", "asset_standards": [] },
-            { "name": "Rail Bridge over Water body", "asset_standards": [] }
+            {
+              "name": "Rail Bridge over Road",
+              "asset_standards": []
+            },
+            {
+              "name": "Rail Bridge over Water body",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Electrification systems",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 1170.2",
+            "AS 4100",
+            "AS 5216",
+            "AS/NZS 3000",
+            "AS 2067"
+          ],
           "assets": [
-            { "name": "Overhead line Equipment (OLE)", "asset_standards": [] },
-            { "name": "Overhead structures", "asset_standards": [] },
-            { "name": "Combined overhead and signal gantry", "asset_standards": [] },
-            { "name": "Feeder Cables and Return Systems", "asset_standards": [] },
-            { "name": "Substations", "asset_standards": [] }
+            {
+              "name": "Overhead line Equipment (OLE)",
+              "asset_standards": []
+            },
+            {
+              "name": "Overhead structures",
+              "asset_standards": []
+            },
+            {
+              "name": "Combined overhead and signal gantry",
+              "asset_standards": []
+            },
+            {
+              "name": "Feeder Cables and Return Systems",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "Substations",
+              "asset_standards": [
+                "AS 2067"
+              ]
+            }
           ]
         }
       ]
@@ -104,44 +362,159 @@
       "systems": [
         {
           "name": "High Voltage",
-          "core_standards": [],
+          "core_standards": [
+            "AS 2067",
+            "AS/NZS 3000",
+            "AS/NZS 1170.2",
+            "AS 4100",
+            "AS 3600",
+            "AS 5216",
+            "AS 2159"
+          ],
           "assets": [
-            { "name": "Outdoor Substation (AIS/GIS)", "asset_standards": [] },
-            { "name": "Switchyard (with circuit breakers, disconnectors)", "asset_standards": [] },
-            { "name": "Transmission Tower Foundations", "asset_standards": [] }
+            {
+              "name": "Outdoor Substation (AIS/GIS)",
+              "asset_standards": []
+            },
+            {
+              "name": "Switchyard (with circuit breakers, disconnectors)",
+              "asset_standards": []
+            },
+            {
+              "name": "Transmission Tower Foundations",
+              "asset_standards": [
+                "AS/NZS 7000"
+              ]
+            }
           ]
         },
         {
           "name": "Substation",
-          "core_standards": [],
+          "core_standards": [
+            "AS 2067",
+            "AS/NZS 3000",
+            "AS 3600",
+            "AS 4100",
+            "AS 5216"
+          ],
           "assets": [
-            { "name": "Control Room (SCADA, protection panels)", "asset_standards": [] },
-            { "name": "Battery Room (backup systems)", "asset_standards": [] },
-            { "name": "Cable Trenches & Earth Grid", "asset_standards": [] }
+            {
+              "name": "Control Room (SCADA, protection panels)",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "Battery Room (backup systems)",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "Cable Trenches & Earth Grid",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Switchyard",
-          "core_standards": [],
+          "core_standards": [
+            "AS 2067",
+            "AS/NZS 3000",
+            "AS/NZS 1170.2",
+            "AS 4100",
+            "AS 3600",
+            "AS 5216"
+          ],
           "assets": [
-            { "name": "Power Transformers", "asset_standards": [] },
-            { "name": "Circuit Breakers", "asset_standards": [] },
-            { "name": "Isolators / Disconnect Switches", "asset_standards": [] },
-            { "name": "Current Transformers (CTs)", "asset_standards": [] },
-            { "name": "Voltage Transformers (VTs) / Potential Transformers (PTs)", "asset_standards": [] },
-            { "name": "Busbars", "asset_standards": [] },
-            { "name": "Earth Switches", "asset_standards": [] },
-            { "name": "Lightning Arresters", "asset_standards": [] },
-            { "name": "Control and Relay Panels (CRPs)", "asset_standards": [] },
-            { "name": "Protection Relays", "asset_standards": [] },
-            { "name": "SCADA Systems", "asset_standards": [] },
-            { "name": "Earthing Systems (Mat, Rods)", "asset_standards": [] },
-            { "name": "Control Cables", "asset_standards": [] },
-            { "name": "Instrument Cables", "asset_standards": [] },
-            { "name": "Cable Trenches and Ducts", "asset_standards": [] },
-            { "name": "Switchyard Structures (Gantries, Towers, Beams)", "asset_standards": [] },
-            { "name": "Fencing and Security Systems", "asset_standards": [] },
-            { "name": "Lighting Poles and Fixtures", "asset_standards": [] }
+            {
+              "name": "Power Transformers",
+              "asset_standards": []
+            },
+            {
+              "name": "Circuit Breakers",
+              "asset_standards": []
+            },
+            {
+              "name": "Isolators / Disconnect Switches",
+              "asset_standards": []
+            },
+            {
+              "name": "Current Transformers (CTs)",
+              "asset_standards": []
+            },
+            {
+              "name": "Voltage Transformers (VTs) / Potential Transformers (PTs)",
+              "asset_standards": []
+            },
+            {
+              "name": "Busbars",
+              "asset_standards": []
+            },
+            {
+              "name": "Earth Switches",
+              "asset_standards": []
+            },
+            {
+              "name": "Lightning Arresters",
+              "asset_standards": []
+            },
+            {
+              "name": "Control and Relay Panels (CRPs)",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "Protection Relays",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "SCADA Systems",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "Earthing Systems (Mat, Rods)",
+              "asset_standards": []
+            },
+            {
+              "name": "Control Cables",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "Instrument Cables",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "Cable Trenches and Ducts",
+              "asset_standards": []
+            },
+            {
+              "name": "Switchyard Structures (Gantries, Towers, Beams)",
+              "asset_standards": [
+                "AS 4100",
+                "AS/NZS 1170.2"
+              ]
+            },
+            {
+              "name": "Fencing and Security Systems",
+              "asset_standards": []
+            },
+            {
+              "name": "Lighting Poles and Fixtures",
+              "asset_standards": [
+                "AS/NZS 1170.2",
+                "AS/NZS 3000"
+              ]
+            }
           ]
         }
       ]
@@ -151,76 +524,261 @@
       "systems": [
         {
           "name": "Stormwater Drainage systems",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 2566 (series)",
+            "AS/NZS 4058",
+            "AS 3996",
+            "AS 3600"
+          ],
           "assets": [
-            { "name": "Stormwater Pump Station", "asset_standards": [] },
-            { "name": "Retention Basin / Detention Tank", "asset_standards": [] },
-            { "name": "Stormwater pipes", "asset_standards": [] },
-            { "name": "Culverts", "asset_standards": [] },
-            { "name": "Stormwater Pits", "asset_standards": [] },
-            { "name": "Stormwater harvesting Systems", "asset_standards": [] },
-            { "name": "Open Channels and swales", "asset_standards": [] },
-            { "name": "Gross Pollutant Trap (GPT)", "asset_standards": [] }
+            {
+              "name": "Stormwater Pump Station",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "Retention Basin / Detention Tank",
+              "asset_standards": [
+                "AS 3735"
+              ]
+            },
+            {
+              "name": "Stormwater pipes",
+              "asset_standards": [
+                "AS/NZS 2566 (series)",
+                "AS/NZS 4058"
+              ]
+            },
+            {
+              "name": "Culverts",
+              "asset_standards": [
+                "AS/NZS 2566 (series)",
+                "AS/NZS 4058"
+              ]
+            },
+            {
+              "name": "Stormwater Pits",
+              "asset_standards": [
+                "AS 3996",
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Stormwater harvesting Systems",
+              "asset_standards": [
+                "AS 3735"
+              ]
+            },
+            {
+              "name": "Open Channels and swales",
+              "asset_standards": []
+            },
+            {
+              "name": "Gross Pollutant Trap (GPT)",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            }
           ]
         },
         {
           "name": "Dams and water storage systems",
-          "core_standards": [],
+          "core_standards": [
+            "AS 3600",
+            "AS 1170.4"
+          ],
           "assets": [
-            { "name": "Concrete Dams", "asset_standards": [] },
-            { "name": "Earth-fill Dams", "asset_standards": [] },
-            { "name": "Spillways", "asset_standards": [] },
-            { "name": "Outlets", "asset_standards": [] },
-            { "name": "Reservoirs", "asset_standards": [] },
-            { "name": "Concrete Embankments", "asset_standards": [] },
-            { "name": "Soil embankments", "asset_standards": [] },
-            { "name": "Control gates", "asset_standards": [] },
-            { "name": "Valves", "asset_standards": [] }
+            {
+              "name": "Concrete Dams",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Earth-fill Dams",
+              "asset_standards": []
+            },
+            {
+              "name": "Spillways",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Outlets",
+              "asset_standards": []
+            },
+            {
+              "name": "Reservoirs",
+              "asset_standards": [
+                "AS 3735",
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Concrete Embankments",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Soil embankments",
+              "asset_standards": []
+            },
+            {
+              "name": "Control gates",
+              "asset_standards": []
+            },
+            {
+              "name": "Valves",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Water Supply systems",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 2566 (series)",
+            "AS 3600",
+            "AS/NZS 3000"
+          ],
           "assets": [
-            { "name": "Wells and Boreholes-Ground water extraction", "asset_standards": [] },
-            { "name": "Water Transmission mains", "asset_standards": [] },
-            { "name": "Intakes and headworks", "asset_standards": [] },
-            { "name": "Pumping Stations", "asset_standards": [] },
-            { "name": "Clear water reservoir", "asset_standards": [] },
-            { "name": "Distribution networks", "asset_standards": [] }
+            {
+              "name": "Wells and Boreholes-Ground water extraction",
+              "asset_standards": []
+            },
+            {
+              "name": "Water Transmission mains",
+              "asset_standards": [
+                "AS/NZS 2566 (series)"
+              ]
+            },
+            {
+              "name": "Intakes and headworks",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Pumping Stations",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "Clear water reservoir",
+              "asset_standards": [
+                "AS 3735",
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Distribution networks",
+              "asset_standards": [
+                "AS/NZS 2566 (series)"
+              ]
+            }
           ]
         },
         {
           "name": "Waste water Sewage systems",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 2566 (series)",
+            "AS 3996",
+            "AS 3600",
+            "AS/NZS 3000"
+          ],
           "assets": [
-            { "name": "Gravity Sewer network", "asset_standards": [] },
-            { "name": "Pressure Sewer network", "asset_standards": [] },
-            { "name": "Manholes and inspection chambers", "asset_standards": [] },
-            { "name": "Pumping lift station", "asset_standards": [] },
-            { "name": "Wastewater treatment plant", "asset_standards": [] },
-            { "name": "Outfalls", "asset_standards": [] },
-            { "name": "Recycled water systems", "asset_standards": [] }
+            {
+              "name": "Gravity Sewer network",
+              "asset_standards": [
+                "AS/NZS 2566 (series)"
+              ]
+            },
+            {
+              "name": "Pressure Sewer network",
+              "asset_standards": [
+                "AS/NZS 2566 (series)"
+              ]
+            },
+            {
+              "name": "Manholes and inspection chambers",
+              "asset_standards": [
+                "AS 3996",
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Pumping lift station",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "Wastewater treatment plant",
+              "asset_standards": [
+                "AS 3600",
+                "AS 3735"
+              ]
+            },
+            {
+              "name": "Outfalls",
+              "asset_standards": []
+            },
+            {
+              "name": "Recycled water systems",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Monitoring and Control Systems",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 3000"
+          ],
           "assets": [
-            { "name": "SCADA systems (Supervisory Control and Data Acquisition)", "asset_standards": [] },
-            { "name": "Flow meter and sensors", "asset_standards": [] },
-            { "name": "Water quality monitoring stations", "asset_standards": [] },
-            { "name": "Pressure reducing valves", "asset_standards": [] },
-            { "name": "Smart meters and remote leak detectors", "asset_standards": [] }
+            {
+              "name": "SCADA systems (Supervisory Control and Data Acquisition)",
+              "asset_standards": []
+            },
+            {
+              "name": "Flow meter and sensors",
+              "asset_standards": []
+            },
+            {
+              "name": "Water quality monitoring stations",
+              "asset_standards": []
+            },
+            {
+              "name": "Pressure reducing valves",
+              "asset_standards": []
+            },
+            {
+              "name": "Smart meters and remote leak detectors",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Water Treatment",
-          "core_standards": [],
+          "core_standards": [
+            "AS 3600",
+            "AS/NZS 3000"
+          ],
           "assets": [
-            { "name": "Filtration Unit Building", "asset_standards": [] },
-            { "name": "Chemical Dosing Room", "asset_standards": [] },
-            { "name": "Sludge Dewatering Facility", "asset_standards": [] }
+            {
+              "name": "Filtration Unit Building",
+              "asset_standards": []
+            },
+            {
+              "name": "Chemical Dosing Room",
+              "asset_standards": []
+            },
+            {
+              "name": "Sludge Dewatering Facility",
+              "asset_standards": []
+            }
           ]
         }
       ]
@@ -230,73 +788,251 @@
       "systems": [
         {
           "name": "Structural",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 1170.0",
+            "AS/NZS 1170.1",
+            "AS/NZS 1170.2",
+            "AS 1170.4",
+            "AS 3600",
+            "AS 4100",
+            "AS 5216"
+          ],
           "assets": [
-            { "name": "Steel Frame", "asset_standards": [] },
-            { "name": "RC Frame", "asset_standards": [] },
-            { "name": "Composite Decking", "asset_standards": [] },
-            { "name": "Suspended Slabs", "asset_standards": [] },
-            { "name": "Transfer Beams", "asset_standards": [] },
-            { "name": "Post-tensioned Slabs", "asset_standards": [] }
+            {
+              "name": "Steel Frame",
+              "asset_standards": [
+                "AS 4100"
+              ]
+            },
+            {
+              "name": "RC Frame",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Composite Decking",
+              "asset_standards": [
+                "AS/NZS 2327"
+              ]
+            },
+            {
+              "name": "Suspended Slabs",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Transfer Beams",
+              "asset_standards": [
+                "AS 3600",
+                "AS 4100"
+              ]
+            },
+            {
+              "name": "Post-tensioned Slabs",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            }
           ]
         },
         {
           "name": "Architectural",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 1170.2"
+          ],
           "assets": [
-            { "name": "Curtain Wall Façade", "asset_standards": [] },
-            { "name": "Open-plan Partitions", "asset_standards": [] },
-            { "name": "Green Roof", "asset_standards": [] },
-            { "name": "Atrium Glazing", "asset_standards": [] },
-            { "name": "Suspended Ceilings", "asset_standards": [] },
-            { "name": "Reception Lobbies", "asset_standards": [] },
-            { "name": "Acoustic Wall Panels", "asset_standards": [] }
+            {
+              "name": "Curtain Wall Fa\u00e7ade",
+              "asset_standards": [
+                "AS/NZS 4284",
+                "AS 1288",
+                "AS 5216"
+              ]
+            },
+            {
+              "name": "Open-plan Partitions",
+              "asset_standards": []
+            },
+            {
+              "name": "Green Roof",
+              "asset_standards": [
+                "AS/NZS 1170.1"
+              ]
+            },
+            {
+              "name": "Atrium Glazing",
+              "asset_standards": [
+                "AS 1288"
+              ]
+            },
+            {
+              "name": "Suspended Ceilings",
+              "asset_standards": []
+            },
+            {
+              "name": "Reception Lobbies",
+              "asset_standards": []
+            },
+            {
+              "name": "Acoustic Wall Panels",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Building Services (MEP)",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 3000"
+          ],
           "assets": [
-            { "name": "HVAC (Ducted / VRV)", "asset_standards": [] },
-            { "name": "Lighting System", "asset_standards": [] },
-            { "name": "Fire Sprinklers", "asset_standards": [] },
-            { "name": "Security & Access Control", "asset_standards": [] },
-            { "name": "Grey Water Reuse", "asset_standards": [] },
-            { "name": "Building Management System (BMS)", "asset_standards": [] },
-            { "name": "Data Cabling and Server Rooms", "asset_standards": [] }
+            {
+              "name": "HVAC (Ducted / VRV)",
+              "asset_standards": [
+                "AS 1668 (series)"
+              ]
+            },
+            {
+              "name": "Lighting System",
+              "asset_standards": []
+            },
+            {
+              "name": "Fire Sprinklers",
+              "asset_standards": [
+                "AS 2118.1"
+              ]
+            },
+            {
+              "name": "Security & Access Control",
+              "asset_standards": []
+            },
+            {
+              "name": "Grey Water Reuse",
+              "asset_standards": []
+            },
+            {
+              "name": "Building Management System (BMS)",
+              "asset_standards": []
+            },
+            {
+              "name": "Data Cabling and Server Rooms",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Vertical Transportation",
-          "core_standards": [],
+          "core_standards": [
+            "AS 1735 (series)"
+          ],
           "assets": [
-            { "name": "Passenger Elevators", "asset_standards": [] },
-            { "name": "Fire-rated Stairwells", "asset_standards": [] },
-            { "name": "Escalators", "asset_standards": [] },
-            { "name": "Goods Lifts", "asset_standards": [] },
-            { "name": "Lift Machine Rooms", "asset_standards": [] }
+            {
+              "name": "Passenger Elevators",
+              "asset_standards": []
+            },
+            {
+              "name": "Fire-rated Stairwells",
+              "asset_standards": []
+            },
+            {
+              "name": "Escalators",
+              "asset_standards": []
+            },
+            {
+              "name": "Goods Lifts",
+              "asset_standards": []
+            },
+            {
+              "name": "Lift Machine Rooms",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            }
           ]
         },
         {
           "name": "Foundations",
-          "core_standards": [],
+          "core_standards": [
+            "AS 3600",
+            "AS 2159",
+            "AS 4678"
+          ],
           "assets": [
-            { "name": "Pile Foundation", "asset_standards": [] },
-            { "name": "Raft Foundation", "asset_standards": [] },
-            { "name": "Basement Retaining Walls", "asset_standards": [] },
-            { "name": "Secant Pile Walls", "asset_standards": [] },
-            { "name": "Foundation Pads under Core Walls", "asset_standards": [] }
+            {
+              "name": "Pile Foundation",
+              "asset_standards": [
+                "AS 2159"
+              ]
+            },
+            {
+              "name": "Raft Foundation",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Basement Retaining Walls",
+              "asset_standards": [
+                "AS 4678",
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Secant Pile Walls",
+              "asset_standards": [
+                "AS 2159",
+                "AS 4678"
+              ]
+            },
+            {
+              "name": "Foundation Pads under Core Walls",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            }
           ]
         },
         {
           "name": "Fire & Life Safety",
-          "core_standards": [],
+          "core_standards": [
+            "AS 1670.1",
+            "AS 2118.1",
+            "AS 2419.1",
+            "AS/NZS 2293.1",
+            "AS 1851"
+          ],
           "assets": [
-            { "name": "Fire Detection & Alarm", "asset_standards": [] },
-            { "name": "Fire Hose Reels", "asset_standards": [] },
-            { "name": "Emergency Exit Signage", "asset_standards": [] },
-            { "name": "Pressurised Stairwells", "asset_standards": [] },
-            { "name": "Smoke Extraction Fans", "asset_standards": [] }
+            {
+              "name": "Fire Detection & Alarm",
+              "asset_standards": [
+                "AS 1670.1"
+              ]
+            },
+            {
+              "name": "Fire Hose Reels",
+              "asset_standards": [
+                "AS 2441"
+              ]
+            },
+            {
+              "name": "Emergency Exit Signage",
+              "asset_standards": [
+                "AS/NZS 2293.1"
+              ]
+            },
+            {
+              "name": "Pressurised Stairwells",
+              "asset_standards": [
+                "AS 1668 (series)"
+              ]
+            },
+            {
+              "name": "Smoke Extraction Fans",
+              "asset_standards": [
+                "AS 1668 (series)"
+              ]
+            }
           ]
         }
       ]
@@ -306,61 +1042,205 @@
       "systems": [
         {
           "name": "Structural",
-          "core_standards": [],
+          "core_standards": [
+            "AS 2870",
+            "AS/NZS 1170.0",
+            "AS/NZS 1170.1",
+            "AS/NZS 1170.2",
+            "AS 1170.4",
+            "AS 3600",
+            "AS 4100",
+            "AS 1720.1",
+            "AS 3700",
+            "AS/NZS 4600",
+            "AS 4678",
+            "AS 2159",
+            "AS 5216"
+          ],
           "assets": [
-            { "name": "RC Frame (Low-rise/Mid-rise)", "asset_standards": [] },
-            { "name": "Load-Bearing Masonry", "asset_standards": [] },
-            { "name": "Precast Concrete Walls", "asset_standards": [] },
-            { "name": "Slab-on-ground", "asset_standards": [] },
-            { "name": "Retaining Walls", "asset_standards": [] },
-            { "name": "Timber Roof Trusses", "asset_standards": [] }
+            {
+              "name": "RC Frame (Low-rise/Mid-rise)",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Load-Bearing Masonry",
+              "asset_standards": [
+                "AS 3700"
+              ]
+            },
+            {
+              "name": "Precast Concrete Walls",
+              "asset_standards": [
+                "AS 3850.1",
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Slab-on-ground",
+              "asset_standards": [
+                "AS 2870"
+              ]
+            },
+            {
+              "name": "Retaining Walls",
+              "asset_standards": [
+                "AS 4678"
+              ]
+            },
+            {
+              "name": "Timber Roof Trusses",
+              "asset_standards": [
+                "AS 1720.1"
+              ]
+            }
           ]
         },
         {
           "name": "Architectural",
-          "core_standards": [],
+          "core_standards": [
+            "AS 1288"
+          ],
           "assets": [
-            { "name": "External Façade (Brick Veneer, Cladding)", "asset_standards": [] },
-            { "name": "Internal Partition Walls", "asset_standards": [] },
-            { "name": "Roof (Gable/Hip/Skillion)", "asset_standards": [] },
-            { "name": "Balcony & Decking", "asset_standards": [] },
-            { "name": "Windows & Glazing", "asset_standards": [] },
-            { "name": "Garage Door Systems", "asset_standards": [] },
-            { "name": "Kitchen & Bathroom Fit-outs", "asset_standards": [] }
+            {
+              "name": "External Fa\u00e7ade (Brick Veneer, Cladding)",
+              "asset_standards": []
+            },
+            {
+              "name": "Internal Partition Walls",
+              "asset_standards": []
+            },
+            {
+              "name": "Roof (Gable/Hip/Skillion)",
+              "asset_standards": []
+            },
+            {
+              "name": "Balcony & Decking",
+              "asset_standards": []
+            },
+            {
+              "name": "Windows & Glazing",
+              "asset_standards": [
+                "AS 1288"
+              ]
+            },
+            {
+              "name": "Garage Door Systems",
+              "asset_standards": []
+            },
+            {
+              "name": "Kitchen & Bathroom Fit-outs",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Building Services (MEP)",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 3000"
+          ],
           "assets": [
-            { "name": "Electrical Wiring", "asset_standards": [] },
-            { "name": "Hot/Cold Water System", "asset_standards": [] },
-            { "name": "Split System HVAC", "asset_standards": [] },
-            { "name": "Sewerage/Drainage", "asset_standards": [] },
-            { "name": "Smoke Alarms", "asset_standards": [] },
-            { "name": "Solar Hot Water Units", "asset_standards": [] },
-            { "name": "Smart Home Systems", "asset_standards": [] }
+            {
+              "name": "Electrical Wiring",
+              "asset_standards": [
+                "AS/NZS 3000"
+              ]
+            },
+            {
+              "name": "Hot/Cold Water System",
+              "asset_standards": []
+            },
+            {
+              "name": "Split System HVAC",
+              "asset_standards": []
+            },
+            {
+              "name": "Sewerage/Drainage",
+              "asset_standards": [
+                "AS/NZS 2566 (series)",
+                "AS 3996"
+              ]
+            },
+            {
+              "name": "Smoke Alarms",
+              "asset_standards": []
+            },
+            {
+              "name": "Solar Hot Water Units",
+              "asset_standards": []
+            },
+            {
+              "name": "Smart Home Systems",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Foundations",
-          "core_standards": [],
+          "core_standards": [
+            "AS 2870"
+          ],
           "assets": [
-            { "name": "Slab-on-ground", "asset_standards": [] },
-            { "name": "Strip Footings", "asset_standards": [] },
-            { "name": "Pad Footings", "asset_standards": [] },
-            { "name": "Bored Piers (for slope)", "asset_standards": [] }
+            {
+              "name": "Slab-on-ground",
+              "asset_standards": [
+                "AS 2870"
+              ]
+            },
+            {
+              "name": "Strip Footings",
+              "asset_standards": [
+                "AS 2870"
+              ]
+            },
+            {
+              "name": "Pad Footings",
+              "asset_standards": [
+                "AS 2870"
+              ]
+            },
+            {
+              "name": "Bored Piers (for slope)",
+              "asset_standards": [
+                "AS 2159"
+              ]
+            }
           ]
         },
         {
           "name": "Fire & Life Safety",
-          "core_standards": [],
+          "core_standards": [
+            "AS 1905.1",
+            "AS/NZS 2293.1"
+          ],
           "assets": [
-            { "name": "Smoke Detectors", "asset_standards": [] },
-            { "name": "Fire-rated Walls", "asset_standards": [] },
-            { "name": "Egress Routes", "asset_standards": [] },
-            { "name": "Fire Doors", "asset_standards": [] },
-            { "name": "Fire Blanket in Kitchens", "asset_standards": [] }
+            {
+              "name": "Smoke Detectors",
+              "asset_standards": []
+            },
+            {
+              "name": "Fire-rated Walls",
+              "asset_standards": [
+                "AS 1905.1"
+              ]
+            },
+            {
+              "name": "Egress Routes",
+              "asset_standards": [
+                "AS/NZS 2293.1"
+              ]
+            },
+            {
+              "name": "Fire Doors",
+              "asset_standards": [
+                "AS 1905.1"
+              ]
+            },
+            {
+              "name": "Fire Blanket in Kitchens",
+              "asset_standards": []
+            }
           ]
         }
       ]
@@ -370,61 +1250,209 @@
       "systems": [
         {
           "name": "Structural",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 1170.0",
+            "AS/NZS 1170.1",
+            "AS/NZS 1170.2",
+            "AS 1170.4",
+            "AS 4100",
+            "AS 3600",
+            "AS 5216",
+            "AS 2159"
+          ],
           "assets": [
-            { "name": "Steel Portal Frame", "asset_standards": [] },
-            { "name": "RC Footings & Piers", "asset_standards": [] },
-            { "name": "Long-span Trusses", "asset_standards": [] },
-            { "name": "Precast Panels", "asset_standards": [] },
-            { "name": "Crane-supporting Girders", "asset_standards": [] },
-            { "name": "Roof Bracing Systems", "asset_standards": [] }
+            {
+              "name": "Steel Portal Frame",
+              "asset_standards": [
+                "AS 4100"
+              ]
+            },
+            {
+              "name": "RC Footings & Piers",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Long-span Trusses",
+              "asset_standards": [
+                "AS 4100"
+              ]
+            },
+            {
+              "name": "Precast Panels",
+              "asset_standards": [
+                "AS 3850.1",
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Crane-supporting Girders",
+              "asset_standards": [
+                "AS 1418 (series)"
+              ]
+            },
+            {
+              "name": "Roof Bracing Systems",
+              "asset_standards": [
+                "AS 4100"
+              ]
+            }
           ]
         },
         {
           "name": "Architectural",
           "core_standards": [],
           "assets": [
-            { "name": "Metal Cladding", "asset_standards": [] },
-            { "name": "Roller Shutter Doors", "asset_standards": [] },
-            { "name": "Insulated Roof Panels", "asset_standards": [] },
-            { "name": "Service Yard Areas", "asset_standards": [] },
-            { "name": "High-Speed Industrial Doors", "asset_standards": [] },
-            { "name": "Mezzanine Office Pods", "asset_standards": [] }
+            {
+              "name": "Metal Cladding",
+              "asset_standards": []
+            },
+            {
+              "name": "Roller Shutter Doors",
+              "asset_standards": []
+            },
+            {
+              "name": "Insulated Roof Panels",
+              "asset_standards": []
+            },
+            {
+              "name": "Service Yard Areas",
+              "asset_standards": []
+            },
+            {
+              "name": "High-Speed Industrial Doors",
+              "asset_standards": []
+            },
+            {
+              "name": "Mezzanine Office Pods",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Building Services (MEP)",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 3000"
+          ],
           "assets": [
-            { "name": "High Voltage Cabling", "asset_standards": [] },
-            { "name": "Compressed Air Lines", "asset_standards": [] },
-            { "name": "Gas Piping", "asset_standards": [] },
-            { "name": "Roof-mounted Exhausts", "asset_standards": [] },
-            { "name": "Industrial Drainage", "asset_standards": [] },
-            { "name": "Overhead Lighting with Motion Sensors", "asset_standards": [] },
-            { "name": "Rainwater Harvesting Tanks", "asset_standards": [] }
+            {
+              "name": "High Voltage Cabling",
+              "asset_standards": [
+                "AS 2067"
+              ]
+            },
+            {
+              "name": "Compressed Air Lines",
+              "asset_standards": []
+            },
+            {
+              "name": "Gas Piping",
+              "asset_standards": []
+            },
+            {
+              "name": "Roof-mounted Exhausts",
+              "asset_standards": [
+                "AS 1668 (series)"
+              ]
+            },
+            {
+              "name": "Industrial Drainage",
+              "asset_standards": [
+                "AS/NZS 2566 (series)",
+                "AS 3996"
+              ]
+            },
+            {
+              "name": "Overhead Lighting with Motion Sensors",
+              "asset_standards": []
+            },
+            {
+              "name": "Rainwater Harvesting Tanks",
+              "asset_standards": [
+                "AS 3735"
+              ]
+            }
           ]
         },
         {
           "name": "Foundations",
-          "core_standards": [],
+          "core_standards": [
+            "AS 3600",
+            "AS 2159",
+            "AS 5216"
+          ],
           "assets": [
-            { "name": "Ground Beams", "asset_standards": [] },
-            { "name": "Isolated Footings", "asset_standards": [] },
-            { "name": "Industrial Slab-on-grade", "asset_standards": [] },
-            { "name": "Heavy Equipment Pads", "asset_standards": [] },
-            { "name": "Anchor Bolts for Machinery", "asset_standards": [] }
+            {
+              "name": "Ground Beams",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Isolated Footings",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Industrial Slab-on-grade",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Heavy Equipment Pads",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Anchor Bolts for Machinery",
+              "asset_standards": [
+                "AS 5216"
+              ]
+            }
           ]
         },
         {
           "name": "Fire & Life Safety",
-          "core_standards": [],
+          "core_standards": [
+            "AS 1670.1",
+            "AS 2118.1",
+            "AS 2419.1",
+            "AS/NZS 2293.1",
+            "AS 1851"
+          ],
           "assets": [
-            { "name": "Fire Water Tanks", "asset_standards": [] },
-            { "name": "Sprinkler Pump Rooms", "asset_standards": [] },
-            { "name": "Fire-rated Warehouse Walls", "asset_standards": [] },
-            { "name": "Smoke Vents", "asset_standards": [] },
-            { "name": "Dry-riser Inlets", "asset_standards": [] }
+            {
+              "name": "Fire Water Tanks",
+              "asset_standards": [
+                "AS 3735"
+              ]
+            },
+            {
+              "name": "Sprinkler Pump Rooms",
+              "asset_standards": [
+                "AS 2118.1"
+              ]
+            },
+            {
+              "name": "Fire-rated Warehouse Walls",
+              "asset_standards": [
+                "AS 1905.1"
+              ]
+            },
+            {
+              "name": "Smoke Vents",
+              "asset_standards": [
+                "AS 1668 (series)"
+              ]
+            },
+            {
+              "name": "Dry-riser Inlets",
+              "asset_standards": []
+            }
           ]
         }
       ]
@@ -434,70 +1462,221 @@
       "systems": [
         {
           "name": "Structural",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 1170.0",
+            "AS/NZS 1170.1",
+            "AS/NZS 1170.2",
+            "AS 1170.4",
+            "AS 3600",
+            "AS 4100",
+            "AS 5216"
+          ],
           "assets": [
-            { "name": "RC Framed Structure", "asset_standards": [] },
-            { "name": "Composite Slabs", "asset_standards": [] },
-            { "name": "Precast Wall Panels", "asset_standards": [] },
-            { "name": "Steel Roof Trusses", "asset_standards": [] },
-            { "name": "Seismic Expansion Joints", "asset_standards": [] }
+            {
+              "name": "RC Framed Structure",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Composite Slabs",
+              "asset_standards": [
+                "AS/NZS 2327"
+              ]
+            },
+            {
+              "name": "Precast Wall Panels",
+              "asset_standards": [
+                "AS 3850.1",
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Steel Roof Trusses",
+              "asset_standards": [
+                "AS 4100"
+              ]
+            },
+            {
+              "name": "Seismic Expansion Joints",
+              "asset_standards": [
+                "AS 1170.4"
+              ]
+            }
           ]
         },
         {
           "name": "Architectural",
-          "core_standards": [],
+          "core_standards": [
+            "AS 1428.1",
+            "AS 1288"
+          ],
           "assets": [
-            { "name": "Acoustic Partition Walls", "asset_standards": [] },
-            { "name": "Accessibility Ramps", "asset_standards": [] },
-            { "name": "Skylights", "asset_standards": [] },
-            { "name": "Security Grills", "asset_standards": [] },
-            { "name": "Lecture Theatre Seating", "asset_standards": [] },
-            { "name": "Wayfinding Signage", "asset_standards": [] },
-            { "name": "Washroom Cubicles", "asset_standards": [] }
+            {
+              "name": "Acoustic Partition Walls",
+              "asset_standards": []
+            },
+            {
+              "name": "Accessibility Ramps",
+              "asset_standards": [
+                "AS 1428.1"
+              ]
+            },
+            {
+              "name": "Skylights",
+              "asset_standards": [
+                "AS 1288"
+              ]
+            },
+            {
+              "name": "Security Grills",
+              "asset_standards": []
+            },
+            {
+              "name": "Lecture Theatre Seating",
+              "asset_standards": []
+            },
+            {
+              "name": "Wayfinding Signage",
+              "asset_standards": []
+            },
+            {
+              "name": "Washroom Cubicles",
+              "asset_standards": [
+                "AS 1428.1"
+              ]
+            }
           ]
         },
         {
           "name": "Building Services (MEP)",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 3000"
+          ],
           "assets": [
-            { "name": "Backup Generators", "asset_standards": [] },
-            { "name": "Centralized HVAC", "asset_standards": [] },
-            { "name": "Emergency Lighting", "asset_standards": [] },
-            { "name": "Nurse Call System (Hospitals)", "asset_standards": [] },
-            { "name": "Data & Communication Network", "asset_standards": [] },
-            { "name": "Public Address System", "asset_standards": [] },
-            { "name": "Access Control for Staff Rooms", "asset_standards": [] }
+            {
+              "name": "Backup Generators",
+              "asset_standards": []
+            },
+            {
+              "name": "Centralized HVAC",
+              "asset_standards": [
+                "AS 1668 (series)"
+              ]
+            },
+            {
+              "name": "Emergency Lighting",
+              "asset_standards": [
+                "AS/NZS 2293.1"
+              ]
+            },
+            {
+              "name": "Nurse Call System (Hospitals)",
+              "asset_standards": []
+            },
+            {
+              "name": "Data & Communication Network",
+              "asset_standards": []
+            },
+            {
+              "name": "Public Address System",
+              "asset_standards": []
+            },
+            {
+              "name": "Access Control for Staff Rooms",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Vertical Transportation",
-          "core_standards": [],
+          "core_standards": [
+            "AS 1735 (series)"
+          ],
           "assets": [
-            { "name": "Bed Lifts (Hospitals)", "asset_standards": [] },
-            { "name": "Accessible Lifts", "asset_standards": [] },
-            { "name": "Service Lifts", "asset_standards": [] },
-            { "name": "Firefighter Lifts", "asset_standards": [] },
-            { "name": "Escalators in Large Auditoriums", "asset_standards": [] }
+            {
+              "name": "Bed Lifts (Hospitals)",
+              "asset_standards": []
+            },
+            {
+              "name": "Accessible Lifts",
+              "asset_standards": [
+                "AS 1428.1"
+              ]
+            },
+            {
+              "name": "Service Lifts",
+              "asset_standards": []
+            },
+            {
+              "name": "Firefighter Lifts",
+              "asset_standards": []
+            },
+            {
+              "name": "Escalators in Large Auditoriums",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Fire & Life Safety",
-          "core_standards": [],
+          "core_standards": [
+            "AS 1670.1",
+            "AS 2118.1",
+            "AS 2419.1",
+            "AS/NZS 2293.1",
+            "AS 1851"
+          ],
           "assets": [
-            { "name": "Refuge Areas", "asset_standards": [] },
-            { "name": "Smoke Control Systems", "asset_standards": [] },
-            { "name": "Fire Alarm Interface with BMS", "asset_standards": [] },
-            { "name": "Sprinkler Isolation Valves", "asset_standards": [] },
-            { "name": "Manual Call Points", "asset_standards": [] }
+            {
+              "name": "Refuge Areas",
+              "asset_standards": []
+            },
+            {
+              "name": "Smoke Control Systems",
+              "asset_standards": [
+                "AS 1668 (series)"
+              ]
+            },
+            {
+              "name": "Fire Alarm Interface with BMS",
+              "asset_standards": []
+            },
+            {
+              "name": "Sprinkler Isolation Valves",
+              "asset_standards": []
+            },
+            {
+              "name": "Manual Call Points",
+              "asset_standards": [
+                "AS 1670.1"
+              ]
+            }
           ]
         },
         {
           "name": "Foundations",
-          "core_standards": [],
+          "core_standards": [
+            "AS 3600",
+            "AS 2159"
+          ],
           "assets": [
-            { "name": "Deep Pile Foundations", "asset_standards": [] },
-            { "name": "Raft Foundations", "asset_standards": [] },
-            { "name": "Underpinning for Heritage Structures", "asset_standards": [] }
+            {
+              "name": "Deep Pile Foundations",
+              "asset_standards": [
+                "AS 2159"
+              ]
+            },
+            {
+              "name": "Raft Foundations",
+              "asset_standards": [
+                "AS 3600"
+              ]
+            },
+            {
+              "name": "Underpinning for Heritage Structures",
+              "asset_standards": []
+            }
           ]
         }
       ]
@@ -507,18 +1686,36 @@
       "systems": [
         {
           "name": "Fibre Optic",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 3000",
+            "AS 3996",
+            "AS 3600"
+          ],
           "assets": [
-            { "name": "Fibre Optic Jointing Hut", "asset_standards": [] },
-            { "name": "Cable Route Manhole System", "asset_standards": [] }
+            {
+              "name": "Fibre Optic Jointing Hut",
+              "asset_standards": []
+            },
+            {
+              "name": "Cable Route Manhole System",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Control Room",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 3000"
+          ],
           "assets": [
-            { "name": "Data Centre Control Room", "asset_standards": [] },
-            { "name": "Network Operations Centre (NOC)", "asset_standards": [] }
+            {
+              "name": "Data Centre Control Room",
+              "asset_standards": []
+            },
+            {
+              "name": "Network Operations Centre (NOC)",
+              "asset_standards": []
+            }
           ]
         }
       ]
@@ -528,19 +1725,47 @@
       "systems": [
         {
           "name": "Vertical Structures",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 1170.0",
+            "AS/NZS 1170.1",
+            "AS/NZS 1170.2",
+            "AS 1170.4",
+            "AS 4100",
+            "AS 3600",
+            "AS 2159",
+            "AS 5216",
+            "AS 1657"
+          ],
           "assets": [
-            { "name": "Processing Plant Tower", "asset_standards": [] },
-            { "name": "Ore Bin Structure", "asset_standards": [] },
-            { "name": "Ventilation Shaft Entry", "asset_standards": [] }
+            {
+              "name": "Processing Plant Tower",
+              "asset_standards": []
+            },
+            {
+              "name": "Ore Bin Structure",
+              "asset_standards": []
+            },
+            {
+              "name": "Ventilation Shaft Entry",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Pump Station",
-          "core_standards": [],
+          "core_standards": [
+            "AS 3600",
+            "AS/NZS 3000"
+          ],
           "assets": [
-            { "name": "Mine Dewatering Station", "asset_standards": [] },
-            { "name": "Slurry Pumping Facility", "asset_standards": [] }
+            {
+              "name": "Mine Dewatering Station",
+              "asset_standards": []
+            },
+            {
+              "name": "Slurry Pumping Facility",
+              "asset_standards": []
+            }
           ]
         }
       ]
@@ -550,18 +1775,35 @@
       "systems": [
         {
           "name": "Pump Station",
-          "core_standards": [],
+          "core_standards": [
+            "AS 3600",
+            "AS/NZS 3000"
+          ],
           "assets": [
-            { "name": "Leachate Pump Station", "asset_standards": [] },
-            { "name": "Sewage Lift Station", "asset_standards": [] }
+            {
+              "name": "Leachate Pump Station",
+              "asset_standards": []
+            },
+            {
+              "name": "Sewage Lift Station",
+              "asset_standards": []
+            }
           ]
         },
         {
           "name": "Control Room",
-          "core_standards": [],
+          "core_standards": [
+            "AS/NZS 3000"
+          ],
           "assets": [
-            { "name": "Facility Operations Control Room", "asset_standards": [] },
-            { "name": "Environmental Monitoring Room", "asset_standards": [] }
+            {
+              "name": "Facility Operations Control Room",
+              "asset_standards": []
+            },
+            {
+              "name": "Environmental Monitoring Room",
+              "asset_standards": []
+            }
           ]
         }
       ]

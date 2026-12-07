@@ -11,8 +11,8 @@ const docTemplate = `{
   "schemes": ["http", "https"],
   "swagger": "2.0",
   "info": {
-    "title": "Review AI Backend API",
-    "description": "Swagger/OpenAPI documentation for the Review AI Gin backend.",
+    "title": "Geotech AI Backend API",
+    "description": "Swagger/OpenAPI documentation for the Geotech AI Gin backend.",
     "version": "1.0"
   },
   "host": "",

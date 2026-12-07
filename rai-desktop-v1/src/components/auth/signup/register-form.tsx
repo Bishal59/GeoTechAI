@@ -179,7 +179,7 @@ export function RegisterForm({
               htmlFor="terms"
               className="text-sm text-gray-300 font-normal leading-relaxed cursor-pointer"
             >
-              I have read, understood, and accept the ReviewsAI Terms of Service
+              I have read, understood, and accept the Geotech AI Terms of Service
               and Cloud Services & SaaS Agreement.
             </Label>
           </div>

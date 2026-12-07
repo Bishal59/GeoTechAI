@@ -159,7 +159,7 @@ export default function SetupSettings() {
           <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 mb-3 shadow-lg">
             <Brain className="h-8 w-8 text-primary" />
           </div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">Review AI</h1>
+          <h1 className="text-3xl font-extrabold text-white tracking-tight">Geotech AI</h1>
           <p className="text-sm text-gray-400 mt-1">Set up your company profile to get started</p>
         </div>
 

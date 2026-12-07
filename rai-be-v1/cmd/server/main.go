@@ -1,4 +1,4 @@
-// Package main is the entry point for the Review AI Backend server.
+// Package main is the entry point for the Geotech AI Backend server.
 // This application provides a REST API for document management, AI-powered analysis,
 // geotechnical report generation, and user authentication with credit-based billing.
 // It integrates with PostgreSQL, OpenAI, Claude, Stripe, and other external services.

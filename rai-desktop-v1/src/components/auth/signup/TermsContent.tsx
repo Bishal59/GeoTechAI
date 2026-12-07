@@ -2,7 +2,7 @@ export function TermsContent() {
   return (
     <div className="text-sm text-gray-300 space-y-4">
       <div className="text-center font-bold text-white mb-4">
-        <h2>REVIEWSAI TERMS OF SERVICE</h2>
+        <h2>GEOTECH AI TERMS OF SERVICE</h2>
         <h3>CLOUD SERVICES & SAAS AGREEMENT</h3>
         {/* <p className="text-xs text-gray-500 font-normal mt-1">
           Last updated: 18 May 2026
@@ -14,7 +14,7 @@ export function TermsContent() {
 
       <p>
         This Cloud Services Agreement (the "Agreement") forms a binding legal
-        contract between SG Diagnostics Pty Ltd (ACN 662 151 199) ("ReviewsAI",
+        contract between SG Diagnostics Pty Ltd (ACN 662 151 199) ("Geotech AI",
         "we", "us", or "our") and the entity or person accessing, subscribing
         to, or registering an account to use our cloud platform ("Customer",
         "you", or "your").
@@ -22,7 +22,7 @@ export function TermsContent() {
 
       <p>
         This Agreement governs your cloud-based access to and use of the
-        ReviewsAI web portal, software applications, underlying algorithmic
+        Geotech AI web portal, software applications, underlying algorithmic
         tools, application programming interfaces (APIs), and generative
         artificial intelligence (AI) report-automation services hosted on our
         servers (collectively, the "Hosted Services"). By checking "I Agree",
@@ -38,7 +38,7 @@ export function TermsContent() {
         <p>
           <strong>1.1 Provision of Cloud Access.</strong> Subject strictly to
           your un-diluted compliance with this Agreement and the timely payment
-          of all consumption-based fees or report credits, ReviewsAI grants you
+          of all consumption-based fees or report credits, Geotech AI grants you
           a limited, non-exclusive, non-transferable, revocable, and
           non-sublicensable right during your active subscription term to log
           into and utilize the Hosted Services. This access is granted solely
@@ -51,7 +51,7 @@ export function TermsContent() {
         </p>
 
         <p>
-          <strong>1.2 Platform Evolution and Modifications.</strong> ReviewsAI
+          <strong>1.2 Platform Evolution and Modifications.</strong> Geotech AI
           operates an adaptive cloud ecosystem leveraging generative AI models.
           We reserve the unrestricted right to modify, patch, upgrade, alter, or
           reconfigure the user interface, system architecture, functional
@@ -79,7 +79,7 @@ export function TermsContent() {
       </h4>
       <div className="space-y-2 pl-4 border-l-2 border-zinc-700">
         <p className="font-bold text-red-400">
-          CRITICAL LEGAL DISCLAIMER: ReviewsAI is an assistive text processing
+          CRITICAL LEGAL DISCLAIMER: Geotech AI is an assistive text processing
           automation system. Ultimate engineering accountability, statutory
           compliance, and sign-off rest exclusively with the human professional.
         </p>
@@ -92,7 +92,7 @@ export function TermsContent() {
         </p>
         <ul className="list-disc pl-5 space-y-2">
           <li>
-            <strong>(a) Assistive Framework Only:</strong> ReviewsAI functions
+            <strong>(a) Assistive Framework Only:</strong> Geotech AI functions
             solely as an automated, assistive productivity and text-drafting
             mechanism. The platform does not possess professional engineering
             credentials, does not hold engineering registration or corporate
@@ -178,11 +178,11 @@ export function TermsContent() {
       <div className="space-y-2 pl-4 border-l-2 border-zinc-700">
         <p>
           <strong>3.1 Customer Data Ownership.</strong> As between you and
-          ReviewsAI, you retain exclusive ownership of all legal rights, title,
+          Geotech AI, you retain exclusive ownership of all legal rights, title,
           and intellectual property interests in the raw engineering drawings,
           historical borehole logs, field testing metrics, text files, and site
           images that you upload or input directly into the platform user
-          interface ("Customer Data"). You hereby grant ReviewsAI a limited,
+          interface ("Customer Data"). You hereby grant Geotech AI a limited,
           non-exclusive, royalty-free, worldwide license to host, parse, cache,
           duplicate, and transmit the Customer Data solely to the extent
           necessary to execute the automated functions and render the report
@@ -190,7 +190,7 @@ export function TermsContent() {
         </p>
 
         <p>
-          <strong>3.2 Total Model Training Protection.</strong> ReviewsAI
+          <strong>3.2 Total Model Training Protection.</strong> Geotech AI
           establishes a strict data privacy framework: we do not utilize your
           proprietary Customer Data, customuploaded drawing metrics, or
           finalized engineering report outputs to train, optimize, or fine-tune
@@ -219,7 +219,7 @@ export function TermsContent() {
         <p>
           <strong>4.2 Transferred Ownership of Generated Draft Content.</strong>{" "}
           Consequent to the successful processing and clearance of the
-          corresponding payment or report credits, ReviewsAI hereby
+          corresponding payment or report credits, Geotech AI hereby
           automatically assigns and transfers to you all right, title, and
           interest in the customized textual phrases, compiled drafts, and
           written report prose documents actively synthesized by the platform
@@ -259,7 +259,7 @@ export function TermsContent() {
           <strong>5.3 Settlement Failures and Processing Errors.</strong> If an
           open invoice, automated credit card charge, or digital subscription
           settlement fails or is hit with a retrospective payment chargeback,
-          ReviewsAI reserves the unfettered right to freeze account access,
+          Geotech AI reserves the unfettered right to freeze account access,
           withhold delivery of any pending document outputs, or permanently
           purge files processed during the disputed billing loop. If a report
           failure occurs due to a verifiable cloud platform software error, your
@@ -277,7 +277,7 @@ export function TermsContent() {
           the non-excludable protections defined below in Section 6.2, the
           Hosted Services and all associated machine-generated texts, structural
           reviews, summaries, or insights are delivered on an "as is" and "as
-          available" baseline. ReviewsAI issues no warranties, guarantees, or
+          available" baseline. Geotech AI issues no warranties, guarantees, or
           representations of any variety—whether verbal, written, express, or
           implied—that the generated outputs will be architecturally safe, free
           from errors, structurally compliant with any engineering regime, or
@@ -293,9 +293,9 @@ export function TermsContent() {
           Agreement acts to strip you of those non-excludable consumer
           protections. To the maximum extent legally permissible under
           Australian law, where you qualify for a consumer guarantee under the
-          ACL, ReviewsAI's total liability for any breach of such non-excludable
+          ACL, Geotech AI's total liability for any breach of such non-excludable
           guarantee is limited strictly, at the sole technical election of
-          ReviewsAI, to:
+          Geotech AI, to:
         </p>
         <ul className="list-disc pl-5 space-y-2">
           <li>
@@ -317,7 +317,7 @@ export function TermsContent() {
         <p>
           <strong>7.1 Comprehensive Indemnification by Customer.</strong> You
           hereby agree to defend, protect, indemnify, hold harmless, and shield
-          ReviewsAI, its corporate parent entities, directors, operational
+          Geotech AI, its corporate parent entities, directors, operational
           staff, and third-party infrastructure engineers from and against any
           and all civil claims, legal liabilities, corporate losses, financial
           damages, regulatory fines, operational penalties, and legal expenses
@@ -366,12 +366,12 @@ export function TermsContent() {
         <p>
           <strong>8.2 Total Financial Liability Cap.</strong> Subject explicitly
           to Section 6.2 and to the maximum extent permitted by the laws of New
-          South Wales, the maximum aggregate financial liability of ReviewsAI
+          South Wales, the maximum aggregate financial liability of Geotech AI
           arising out of, or connected to, this entire cloud service
           agreement—whether rooted in standard contract breaches, tort actions
           (including corporate negligence), equity claims, under specific
           statutes, or otherwise—will never exceed the total cumulative dollar
-          amount of fees or Credit costs actually paid by you to ReviewsAI
+          amount of fees or Credit costs actually paid by you to Geotech AI
           during the precise twelve (12) month calendar block immediately
           preceding the specific event that initiated the claim.
         </p>
@@ -382,7 +382,7 @@ export function TermsContent() {
       </h4>
       <div className="space-y-2 pl-4 border-l-2 border-zinc-700">
         <p>
-          <strong>9.1 Immediate Account Suspension Rights.</strong> ReviewsAI
+          <strong>9.1 Immediate Account Suspension Rights.</strong> Geotech AI
           retains the unhindered right to immediately freeze, restrict, or
           suspend your account access and stop the processing of any document,
           without prior warning or liability, if you fail to pay usage bills on
@@ -403,7 +403,7 @@ export function TermsContent() {
           formal account closure or contract termination, you will be granted a
           restricted window of exactly 14 calendar days to log into your
           dashboard and download previously finalized and paid report documents.
-          Upon expiration of this 14- day grace window, ReviewsAI will
+          Upon expiration of this 14- day grace window, Geotech AI will
           permanently delete all your account files and Customer Data from its
           live operational cloud servers without further notice or data-recovery
           capability.
@@ -435,7 +435,7 @@ export function TermsContent() {
         <p>
           <strong>10.3 Comprehensive Agreement.</strong> These Terms of Service
           constitute the complete, final, and absolute agreement between you and
-          ReviewsAI regarding cloud-based platform usage, completely overtaking
+          Geotech AI regarding cloud-based platform usage, completely overtaking
           and replacing any prior agreements.
         </p>
       </div>

@@ -37,7 +37,6 @@ CREATE TABLE public.assessment_requirements (
 );
 
 
-ALTER TABLE public.assessment_requirements OWNER TO postgres;
 
 --
 -- Name: assessment_requirements_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -51,7 +50,6 @@ CREATE SEQUENCE public.assessment_requirements_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.assessment_requirements_id_seq OWNER TO postgres;
 
 --
 -- Name: assessment_requirements_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -75,7 +73,6 @@ CREATE TABLE public.blog_images (
 );
 
 
-ALTER TABLE public.blog_images OWNER TO postgres;
 
 --
 -- Name: blog_images_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -89,7 +86,6 @@ CREATE SEQUENCE public.blog_images_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.blog_images_id_seq OWNER TO postgres;
 
 --
 -- Name: blog_images_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -108,7 +104,6 @@ CREATE TABLE public.blog_tags (
 );
 
 
-ALTER TABLE public.blog_tags OWNER TO postgres;
 
 --
 -- Name: blogs; Type: TABLE; Schema: public; Owner: postgres
@@ -125,7 +120,6 @@ CREATE TABLE public.blogs (
 );
 
 
-ALTER TABLE public.blogs OWNER TO postgres;
 
 --
 -- Name: blogs_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -139,7 +133,6 @@ CREATE SEQUENCE public.blogs_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.blogs_id_seq OWNER TO postgres;
 
 --
 -- Name: blogs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -170,7 +163,6 @@ CREATE TABLE public.companies (
 );
 
 
-ALTER TABLE public.companies OWNER TO postgres;
 
 --
 -- Name: companies_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -184,7 +176,6 @@ CREATE SEQUENCE public.companies_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.companies_id_seq OWNER TO postgres;
 
 --
 -- Name: companies_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -209,7 +200,6 @@ CREATE TABLE public.design_reviews (
 );
 
 
-ALTER TABLE public.design_reviews OWNER TO postgres;
 
 --
 -- Name: design_reviews_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -223,7 +213,6 @@ CREATE SEQUENCE public.design_reviews_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.design_reviews_id_seq OWNER TO postgres;
 
 --
 -- Name: design_reviews_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -252,7 +241,6 @@ CREATE TABLE public.files (
 );
 
 
-ALTER TABLE public.files OWNER TO postgres;
 
 --
 -- Name: files_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -266,7 +254,6 @@ CREATE SEQUENCE public.files_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.files_id_seq OWNER TO postgres;
 
 --
 -- Name: files_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -290,7 +277,6 @@ CREATE TABLE public.findings (
 );
 
 
-ALTER TABLE public.findings OWNER TO postgres;
 
 --
 -- Name: findings_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -304,7 +290,6 @@ CREATE SEQUENCE public.findings_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.findings_id_seq OWNER TO postgres;
 
 --
 -- Name: findings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -330,7 +315,6 @@ CREATE TABLE public.folders (
 );
 
 
-ALTER TABLE public.folders OWNER TO postgres;
 
 --
 -- Name: folders_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -344,7 +328,6 @@ CREATE SEQUENCE public.folders_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.folders_id_seq OWNER TO postgres;
 
 --
 -- Name: folders_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -393,7 +376,6 @@ CREATE TABLE public.projects (
 );
 
 
-ALTER TABLE public.projects OWNER TO postgres;
 
 --
 -- Name: projects_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -407,7 +389,6 @@ CREATE SEQUENCE public.projects_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.projects_id_seq OWNER TO postgres;
 
 --
 -- Name: projects_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -432,7 +413,6 @@ CREATE TABLE public.report_sections (
 );
 
 
-ALTER TABLE public.report_sections OWNER TO postgres;
 
 --
 -- Name: report_sections_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -446,7 +426,6 @@ CREATE SEQUENCE public.report_sections_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.report_sections_id_seq OWNER TO postgres;
 
 --
 -- Name: report_sections_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -477,7 +456,6 @@ CREATE TABLE public.report_settings (
 );
 
 
-ALTER TABLE public.report_settings OWNER TO postgres;
 
 --
 -- Name: report_settings_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -491,7 +469,6 @@ CREATE SEQUENCE public.report_settings_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.report_settings_id_seq OWNER TO postgres;
 
 --
 -- Name: report_settings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -516,7 +493,6 @@ CREATE TABLE public.report_sub_sections (
 );
 
 
-ALTER TABLE public.report_sub_sections OWNER TO postgres;
 
 --
 -- Name: report_sub_sections_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -530,7 +506,6 @@ CREATE SEQUENCE public.report_sub_sections_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.report_sub_sections_id_seq OWNER TO postgres;
 
 --
 -- Name: report_sub_sections_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -556,7 +531,6 @@ CREATE TABLE public.report_topics (
 );
 
 
-ALTER TABLE public.report_topics OWNER TO postgres;
 
 --
 -- Name: report_topics_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -570,7 +544,6 @@ CREATE SEQUENCE public.report_topics_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.report_topics_id_seq OWNER TO postgres;
 
 --
 -- Name: report_topics_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -594,7 +567,6 @@ CREATE TABLE public.reports (
 );
 
 
-ALTER TABLE public.reports OWNER TO postgres;
 
 --
 -- Name: reports_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -608,7 +580,6 @@ CREATE SEQUENCE public.reports_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.reports_id_seq OWNER TO postgres;
 
 --
 -- Name: reports_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -632,7 +603,6 @@ CREATE TABLE public.sub_topics (
 );
 
 
-ALTER TABLE public.sub_topics OWNER TO postgres;
 
 --
 -- Name: sub_topics_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -646,7 +616,6 @@ CREATE SEQUENCE public.sub_topics_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.sub_topics_id_seq OWNER TO postgres;
 
 --
 -- Name: sub_topics_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -670,7 +639,6 @@ CREATE TABLE public.supporting_files (
 );
 
 
-ALTER TABLE public.supporting_files OWNER TO postgres;
 
 --
 -- Name: supporting_files_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -684,7 +652,6 @@ CREATE SEQUENCE public.supporting_files_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.supporting_files_id_seq OWNER TO postgres;
 
 --
 -- Name: supporting_files_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -706,7 +673,6 @@ CREATE TABLE public.tags (
 );
 
 
-ALTER TABLE public.tags OWNER TO postgres;
 
 --
 -- Name: tags_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -720,7 +686,6 @@ CREATE SEQUENCE public.tags_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.tags_id_seq OWNER TO postgres;
 
 --
 -- Name: tags_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -756,7 +721,6 @@ CREATE TABLE public.users (
 );
 
 
-ALTER TABLE public.users OWNER TO postgres;
 
 --
 -- Name: users_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -770,7 +734,6 @@ CREATE SEQUENCE public.users_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.users_id_seq OWNER TO postgres;
 
 --
 -- Name: users_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -793,7 +756,6 @@ CREATE TABLE public.verification_tokens (
 );
 
 
-ALTER TABLE public.verification_tokens OWNER TO postgres;
 
 --
 -- Name: verification_tokens_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -807,7 +769,6 @@ CREATE SEQUENCE public.verification_tokens_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.verification_tokens_id_seq OWNER TO postgres;
 
 --
 -- Name: verification_tokens_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres

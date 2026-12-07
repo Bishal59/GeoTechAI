@@ -6,6 +6,7 @@ import (
 	"image/color"
 	"image/png"
 	"io"
+	"log"
 	"os"
 	"sync"
 
@@ -20,16 +21,24 @@ func ConvertPdfToImages(pdf io.Reader) ([]string, error) {
 
 	pdfData, err := io.ReadAll(pdf)
 	if err != nil {
+		log.Println("[ConvertPdfToImages] FAILED reading PDF bytes:", err)
 		return nil, err
 	}
-	/*  */
+	log.Println("[ConvertPdfToImages] read", len(pdfData), "bytes from PDF reader")
+	if len(pdfData) == 0 {
+		log.Println("[ConvertPdfToImages] FAILED: 0 bytes read -- reader was already drained/empty")
+		return nil, fmt.Errorf("empty PDF data (0 bytes read from reader)")
+	}
+
 	doc, err := fitz.NewFromMemory(pdfData)
 	if err != nil {
+		log.Println("[ConvertPdfToImages] FAILED fitz.NewFromMemory:", err)
 		return nil, err
 	}
 	defer doc.Close()
 
 	numPages := doc.NumPage()
+	log.Println("[ConvertPdfToImages] MuPDF opened doc OK, numPages=", numPages)
 	results := make([]string, numPages)
 	errs := make([]error, numPages)
 
@@ -74,10 +83,12 @@ func ConvertPdfToImages(pdf io.Reader) ([]string, error) {
 	}
 
 	wg.Wait()
+	log.Println("[ConvertPdfToImages] all page goroutines finished")
 
 	// Check errors
 	for _, e := range errs {
 		if e != nil {
+			log.Println("[ConvertPdfToImages] FAILED one or more pages:", e)
 			return nil, e
 		}
 	}

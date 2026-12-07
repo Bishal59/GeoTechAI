@@ -1,0 +1,65 @@
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: review_ai
+      POSTGRES_USER: rai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rai -d review_ai"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build: ./rai-be-v1
+    image: rai-backend:local
+    env_file: ./rai-be-v1/.env
+    environment:
+      DNS: host=db user=rai password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD} dbname=review_ai port=5432 sslmode=disable
+      SECRET: ${SECRET:?Set SECRET in the root .env file}
+      PORT: "4000"
+      GIN_MODE: release
+      WEB_FRONTEND_URL: http://localhost:1420/app
+      GRPC_ADDR: ${GRPC_ADDR:-host.docker.internal:50051}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - uploads:/app/uploads
+      - media:/app/media
+      - blog_media:/app/blog/media
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  migrate:
+    build: ./rai-be-v1
+    image: rai-backend:local
+    environment:
+      DNS: host=db user=rai password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD} dbname=review_ai port=5432 sslmode=disable
+    command: ["migrate"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  frontend:
+    build: ./rai-desktop-v1
+    ports:
+      - "127.0.0.1:1420:80"
+    depends_on:
+      backend:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  uploads:
+  media:
+  blog_media:

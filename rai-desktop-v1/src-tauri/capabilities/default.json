@@ -18,7 +18,7 @@
       "identifier": "http:default",
       "allow": [
         {
-          "url": "https://reviewsai.com.au",
+          "url": "https://geotechai.com.au",
           "timeout": 300,
           "connectTimeout": 10,
           "keepAliveIdleTimeout": 300,

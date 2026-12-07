@@ -19,12 +19,27 @@ type FileRequest struct {
 }
 
 type FileResponse struct {
-	ID     uint   `json:"id"`
-	Name   string `json:"name"`
-	System string `json:"system"`
-	Asset  string `json:"asset"`
-	Path   string `json:"path" form:"path"`
-	Output string `json:"output"`
+	ID        uint     `json:"id"`
+	Name      string   `json:"name"`
+	System    string   `json:"system"`
+	Asset     string   `json:"asset"`
+	Path      string   `json:"path" form:"path"`
+	Output    string   `json:"output"`
+	Standards []string `json:"standards"`
+}
+
+// parseStandards safely unmarshals the JSON-serialized standards column;
+// returns an empty slice (never nil) if the value is missing or malformed.
+func parseStandards(raw string) []string {
+	standards := []string{}
+	if raw == "" {
+		return standards
+	}
+	if err := json.Unmarshal([]byte(raw), &standards); err != nil {
+		log.Println("failed to parse file standards:", err)
+		return []string{}
+	}
+	return standards
 }
 
 type LLMMessage struct {
@@ -87,12 +102,13 @@ func FileResponseDTO(f *model.File) *FileResponse {
 	jsonString := string(jsonBytes)
 
 	return &FileResponse{
-		ID:     f.ID,
-		Name:   f.Name,
-		Path:   f.Path,
-		System: f.System,
-		Asset:  f.Asset,
-		Output: jsonString,
+		ID:        f.ID,
+		Name:      f.Name,
+		Path:      f.Path,
+		System:    f.System,
+		Asset:     f.Asset,
+		Output:    jsonString,
+		Standards: parseStandards(f.Standards),
 	}
 }
 
@@ -100,12 +116,13 @@ func MapFileToResponse(files []*model.File) []FileResponse {
 	result := make([]FileResponse, len(files))
 	for i, f := range files {
 		result[i] = FileResponse{
-			ID:     f.ID,
-			Name:   f.Name,
-			System: f.System,
-			Path:   f.Path,
-			Asset:  f.Asset,
-			Output: f.Output,
+			ID:        f.ID,
+			Name:      f.Name,
+			System:    f.System,
+			Path:      f.Path,
+			Asset:     f.Asset,
+			Output:    f.Output,
+			Standards: parseStandards(f.Standards),
 		}
 	}
 	return result

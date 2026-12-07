@@ -3,6 +3,7 @@ package main
 
 import (
 	"log"
+	"os"
 
 	"github.com/Swetraj/golang-base/api/middleware"
 	handler2 "github.com/Swetraj/golang-base/api/v1/handler"
@@ -33,7 +34,13 @@ func SetupApp() *gin.Engine {
 	// Initialize gRPC client for AI document processing
 	// Connects to local gRPC server (e.g., ChatGPT service) on port 50051
 	log.Println("[DEBUG] Initializing GRPCC")
-	g, err := grpcclient.NewGRPCClient("localhost:50051")
+	// g, err := grpcclient.NewGRPCClient("localhost:50051")
+	grpcAddr := os.Getenv("GRPC_ADDR")
+	if grpcAddr == "" {
+		grpcAddr = "localhost:50051"
+	}
+
+	g, err := grpcclient.NewGRPCClient(grpcAddr)
 	if err != nil {
 		log.Fatal("unable to create grpc client")
 	}
