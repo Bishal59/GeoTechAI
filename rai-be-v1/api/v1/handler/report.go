@@ -58,6 +58,7 @@ func (h *RoutesHandler) GetReport(c *gin.Context) {
 		"report": report,
 	})
 }
+
 // GetAssessmentRequirements returns all associated assessment requirement topics for the provided project ID.
 // This supports the report builder interface when it injects project analysis constraints.
 func (h *RoutesHandler) GetAssessmentRequirements(c *gin.Context) {
@@ -76,6 +77,7 @@ func (h *RoutesHandler) GetAssessmentRequirements(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"assessment_requirements": requirements})
 }
+
 // CreateProject is the multifaceted entry point for initiating a new reporting project.
 // It accepts complex form data, extracts project variables, stores proposal/template files,
 // and initiates downstream background tasks (such as AI extraction, and OCR) sequentially.
@@ -393,7 +395,7 @@ func (h *RoutesHandler) GenerateReport(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusCreated, gin.H{
+	c.JSON(http.StatusAccepted, gin.H{
 		"message": "report generation started",
 		"report":  report,
 	})

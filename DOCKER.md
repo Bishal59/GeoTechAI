@@ -41,3 +41,35 @@ docker compose up --build -d # Rebuild after source changes
 ```
 
 `docker compose down -v` also deletes the database and uploaded files.
+
+## Claude credentials and MiraiAPI
+
+Set `CLAUDE_API_KEY` in `rai-be-v1/.env` to the key issued by the provider you use.
+`ANTHROPIC_API_KEY` is a fallback only when `CLAUDE_API_KEY` is empty.
+The key and endpoint must belong to the same provider. For a MiraiAPI key, set:
+
+```dotenv
+CLAUDE_API_BASE_URL="https://api.miraiapi.com/v1/messages"
+```
+
+For a direct Anthropic key, use `https://api.anthropic.com/v1/messages`.
+This application's `CLAUDE_API_BASE_URL` is the full Messages endpoint, including
+`/v1/messages`; the Go client does not append a path. Set `CLAUDE_MODEL` to a model
+available to your provider key. See [MiraiAPI's connection guide](https://miraiapi.com/usage/).
+
+After changing the environment file, recreate the backend to load the new values:
+
+```sh
+docker compose up -d --no-deps --force-recreate backend
+```
+
+`docker compose restart backend` does not reload environment changes. A `200` or
+`201` from a project endpoint confirms the project operation, but AI extraction
+can still fail separately; check the backend's `[PROPOSAL]` and `[UPDATE]` logs.
+
+Full-report generation and the laboratory-text fallback use streaming internally
+to avoid the provider's idle proxy timeout (`524`) during long responses. The
+report endpoint still waits for complete output before returning. Interrupted or
+token-limited responses are rejected, and generation failures return an error
+without deducting report credits. An empty failed report can be retried through
+the same generation endpoint; existing report content is preserved.

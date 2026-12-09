@@ -32,7 +32,7 @@ export default function Dashboard() {
             <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary transition-transform group-hover:scale-110">
               <LayoutGrid className="h-10 w-10" />
             </div>
-            <h3 className="mb-3 text-2xl font-semibold text-white">PDF Annotator</h3>
+            {/* <h3 className="mb-3 text-2xl font-semibold text-white">PDF Annotator</h3> */}
             <p className="text-muted-foreground">
               View and manage your PDF annotation projects
             </p>

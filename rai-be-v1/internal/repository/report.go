@@ -37,8 +37,10 @@ type ReportRepository interface {
 	UpdateSupportingFileSummary(ctx context.Context, projectID uint, summary string) error
 	CreateReport(ctx context.Context, report *model.Report) error
 	UpdateReportStatus(ctx context.Context, reportID uint, status model.ReportStatus) error
+	ClaimReportGeneration(ctx context.Context, reportID uint) error
 	GetReportByProjectID(ctx context.Context, projectID uint) (*model.Report, error)
 	CreateReportSection(ctx context.Context, section *model.ReportSection) error
+	CreateReportSectionWithSubSections(ctx context.Context, section *model.ReportSection, subSections []model.ReportSubSection) error
 	CreateReportSubSection(ctx context.Context, sub *model.ReportSubSection) error
 	GetSelectedTopicsWithSubTopics(ctx context.Context, projectID uint) ([]model.ReportTopic, error)
 	BulkCreateSubTopics(ctx context.Context, subs []model.SubTopic) error
@@ -298,8 +300,40 @@ func (r *reportRepo) UpdateReportStatus(ctx context.Context, reportID uint, stat
 		Update("status", status).Error
 }
 
+// ClaimReportGeneration prevents two retries from generating the same report.
+func (r *reportRepo) ClaimReportGeneration(ctx context.Context, reportID uint) error {
+	result := r.db.WithContext(ctx).Model(&model.Report{}).
+		Where("id = ? AND status IN ?", reportID, []model.ReportStatus{model.ReportStatusPending, model.ReportStatusFailed}).
+		Update("status", model.ReportStatusProcessing)
+	if result.Error != nil {
+		return result.Error
+	}
+	if result.RowsAffected != 1 {
+		return fmt.Errorf("report is already processing or completed")
+	}
+	return nil
+}
+
 func (r *reportRepo) CreateReportSection(ctx context.Context, section *model.ReportSection) error {
 	return r.db.WithContext(ctx).Create(section).Error
+}
+
+func (r *reportRepo) CreateReportSectionWithSubSections(ctx context.Context, section *model.ReportSection, subSections []model.ReportSubSection) error {
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := tx.Create(section).Error; err != nil {
+			return err
+		}
+		for i := range subSections {
+			subSections[i].SectionID = section.ID
+		}
+		if len(subSections) > 0 {
+			if err := tx.Create(&subSections).Error; err != nil {
+				return err
+			}
+		}
+		section.SubSections = subSections
+		return nil
+	})
 }
 
 func (r *reportRepo) CreateReportSubSection(ctx context.Context, sub *model.ReportSubSection) error {

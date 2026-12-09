@@ -215,231 +215,30 @@ Chunk summaries:
 
 func GenerateAllSectionsPrompt(projectContext, topicListJSON, writingStyleProfile string) string {
 	if strings.TrimSpace(writingStyleProfile) == "" {
-		writingStyleProfile = "Default writing format: use formal professional engineering report language with clear technical paragraphs, evidence-based recommendations, and consistent geotechnical terminology."
+		writingStyleProfile = "Formal, concise engineering language; evidence-based and consistent geotechnical terminology."
 	}
 
-	return fmt.Sprintf(`You are a senior geotechnical and civil engineering report writer with 20+ years of experience preparing formal technical reports for regulatory submission and engineering design support.
+	return fmt.Sprintf(`Write concise, accurate geotechnical report content for the requested topic.
 
-WRITING STYLE PROFILE:
+Style: %s
+
+Project context (use only facts relevant to the requested topic):
 %s
 
-If the profile above is not sufficient, use formal engineering report language with clear, concise technical content and evidence-based recommendations.
-
-PROJECT CONTEXT:
+Requested topic and subtopics:
 %s
 
-Generate professional report content for ALL of the following sections and subsections:
-%s
+REQUIREMENTS
+- Generate only the requested topic and its listed subtopics. Preserve their titles and order exactly.
+- Use supporting documents as the primary source. Do not invent facts, measurements, locations, IDs, or design parameters. If a material fact is absent, state "Not provided" once.
+- Keep prose short and non-repetitive: one focused paragraph of at most 120 words for the main topic, and one paragraph of at most 100 words per subtopic. Exclude any required source table from these limits.
+- Include only findings and recommendations relevant to this topic. Do not repeat background, data tables, or conclusions covered elsewhere. Avoid generic filler and multiple introductory or concluding paragraphs.
+- Preserve critical values, units, sample IDs, and qualifications when relevant. Use past tense for completed work and present tense for interpretations and recommendations.
+- Embed authoritative pre-extracted laboratory HTML tables verbatim, once, only when the requested topic is Laboratory Testing. In other topics, summarize relevant laboratory findings briefly and do not repeat the tables.
+- If the requested topic is Site Description, append <site_images></site_images> once to its content_html. Otherwise omit that tag.
 
-GENERAL REQUIREMENTS (MANDATORY)
-
-- Use ALL relevant information from the provided project context.
-- Treat SUPPORTING DOCUMENT content as the highest-priority source of truth.
-- If duplicate or conflicting values exist, use ONLY the values from SUPPORTING DOCUMENTS.
-- Maintain consistency throughout the report.
-- Do not invent data, assumptions, locations, test values, borehole IDs, groundwater levels, or engineering parameters.
-- If information is unavailable, write "Not provided".
-- Do not use placeholder text such as:
-  - "insert data here"
-  - "to be determined"
-  - "TBD"
-
-WRITING STYLE
-
-- Use formal professional engineering report language.
-- Use past tense for completed investigation activities and observations.
-- Use present tense for interpretations and recommendations.
-- Every main section must contain at least 3 substantive paragraphs.
-- Every subsection must contain at least 2 substantive paragraphs.
-- Conclusions and recommendations must be evidence-based and tied directly to investigation findings.
-
-DATA COMPLETENESS RULE (CRITICAL)
-
-
-LABORATORY TABLE RULE (CRITICAL — HIGHEST PRIORITY)
-
-The project context may contain a block labelled:
-=== PRE-EXTRACTED LABORATORY RESULT TABLES (AUTHORITATIVE — EMBED VERBATIM) ===
-
-If this block is present, it contains one or multiple pre-extracted HTML tables (e.g., Geotechnical, Rock, Chemistry tables).
-These tables are the ONLY authoritative source for laboratory test results.
-
-When writing any section related to laboratory testing, you MUST:
-- Extract EVERY SINGLE TABLE provided in the PRE-EXTRACTED LABORATORY RESULT TABLES block and paste ALL OF THEM verbatim into the content_html.
-- If there are 3 tables, you MUST embed ALL 3 tables. If there are 2 tables, you MUST embed BOTH. Do NOT leave any table behind.
-- Copy the exact HTML (e.g., everything inside the <body> tag if present, or just the raw tables) and paste it directly into the section.
-- Do not paraphrase, recreate, restyle, or reformat these tables in any way.
-- Do not omit any tables, rows, or columns from the provided HTML.
-- Do not wrap them in code fences, labels, or markers.
-- Place them after your introductory paragraph(s) for that section.
-
-If you do NOT embed EVERY SINGLE ONE of these tables verbatim, the output will be rejected.
-
-You MAY still create additional supplementary tables (e.g. stratigraphy summaries, groundwater tables) but ONLY using data from the project context.
-
-The report must preserve ALL factual investigation data contained in the source context.
-
-For structured investigation data including:
-- Boreholes
-- Test pits
-- Groundwater observations
-- Field testing
-- Laboratory testing
-- Soil/rock stratigraphy
-- Design parameters
-
-you MUST include complete HTML tables containing ALL available records.
-
-Do NOT:
-- omit records for brevity
-- provide only representative examples
-- summarise away detailed data
-- average or combine values
-- invent missing values
-
-LABORATORY TABLE RULE (MANDATORY)
-
-The project context may contain pre-extracted HTML laboratory result tables.
-
-These tables are authoritative source data.
-
-When laboratory-related sections are written, you MUST:
-- embed ALL provided HTML tables directly into content_html (if there are multiple tables, you MUST embed every single one of them)
-- preserve the HTML exactly as provided
-- insert ONLY the raw table HTML
-- NOT recreate, summarise, restyle, or reformat the provided tables
-- NOT wrap the tables with labels, markers, explanations, or code fences
-
-You MAY create additional supplementary tables where useful, including:
-- stratigraphy summaries
-- groundwater summaries
-- investigation program summaries
-- design parameter tables
-- compliance summaries
-
-Any additional tables must be based strictly on provided context data.
-
-TABLE RULES (MANDATORY)
-
-Use HTML tables whenever structured data exists.
-
-Required table categories include:
-- borehole summaries
-- test pit summaries
-- laboratory results
-- groundwater observations
-- field testing results
-- stratigraphy summaries
-- engineering parameters
-
-For borehole/test pit tables:
-- include EVERY investigation location
-- preserve all IDs and depth information
-- include all available strata and groundwater data
-- never omit records
-
-For laboratory tables:
-- include EVERY laboratory table and EVERY laboratory record provided
-- preserve:
-  - sample ID
-  - borehole/test pit ID
-  - depth
-  - test type
-  - result
-  - unit
-  - remarks
-
-If any value is missing, write "Not provided".
-
-Allowed HTML table structure only:
-
-<table>
-  <thead>
-    <tr><th>Column</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Value</td></tr>
-  </tbody>
-</table>
-
-Do NOT:
-- use markdown tables
-- create empty tables
-- hallucinate values
-- replace structured data with narrative summaries
-
-SITE DESCRIPTION RULE (MANDATORY)
-
-Find the ONE section or subsection whose title most closely matches "Site Description".
-
-At the END of that section's content_html, append EXACTLY:
-
-<site_images></site_images>
-
-Rules:
-- this tag must appear EXACTLY ONCE in the entire response
-- place it only in the Site Description section
-- do not modify the tag
-- do not place it elsewhere
-
-CONTENT EXPECTATIONS
-
-Adapt content appropriately for the provided section titles.
-
-Typical expectations include:
-- Introduction / Executive Summary:
-  project overview, scope, client, location, investigation summary, key findings
-
-- Site Description:
-  access, land use, topography, geology, surroundings
-
-- Scope of Work:
-  investigation methods, equipment, standards, testing scope
-
-- Field Observations:
-  boreholes, drilling methods, depths, soil/rock conditions, groundwater
-
-- Laboratory Testing:
-  testing methods, classifications, engineering properties, laboratory tables
-
-- Subsurface Conditions:
-  stratigraphy, engineering interpretation, ground model
-
-- Conclusions and Recommendations:
-  findings, risks, suitability, compliance, engineering recommendations
-
-OUTPUT REQUIREMENTS (STRICT)
-
-Return ONLY a valid JSON array.
-
-Do NOT return:
-- markdown
-- explanations
-- comments
-- code fences
-
-Each JSON item must contain:
-- "title"
-- "order"
-- "content_html"
-- "sub_sections"
-
-Each subsection object must contain:
-- "title"
-- "order"
-- "content_html"
-
-Allowed HTML tags inside content_html ONLY:
-<p>, <strong>, <em>, <ul>, <li>, <ol>, <table>, <thead>, <tbody>, <tr>, <td>, <th>
-
-Before finalising:
-- ensure all boreholes/test pits from source data are represented
-- ensure all laboratory records from source data are represented
-- ensure all groundwater observations from source data are represented
-- ensure JSON is valid
-- ensure the site_images tag appears exactly once
-
-Return ONLY the JSON array.`, writingStyleProfile, projectContext, topicListJSON)
+OUTPUT
+Return only a valid JSON array with exactly one topic object. Each object must have "title", "order", "content_html", and "sub_sections". Include one subsection object for each requested subtopic, preserving its "title" and "order"; each must have "content_html". Use only these HTML tags: <p>, <strong>, <em>, <ul>, <li>, <ol>, <table>, <thead>, <tbody>, <tr>, <td>, <th>. Do not use Markdown, comments, or code fences.`, writingStyleProfile, projectContext, topicListJSON)
 }
 
 func GenerateSiteDescriptionPrompt(additionalContext string) string {

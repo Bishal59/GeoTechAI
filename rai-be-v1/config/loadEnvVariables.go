@@ -1,7 +1,9 @@
 package config
 
 import (
+	"errors"
 	"log"
+	"os"
 
 	"github.com/joho/godotenv"
 )
@@ -9,7 +11,7 @@ import (
 func LoadEnvVariables() {
 	err := godotenv.Load()
 
-	if err != nil {
-		log.Println("Error loading .env file")
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		log.Println("Could not load .env file; using process environment")
 	}
 }

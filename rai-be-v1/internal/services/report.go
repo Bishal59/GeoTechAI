@@ -3,8 +3,9 @@ package services
 import (
 	"bytes"
 	"context"
-	"encoding/base64"
+	// "encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -28,8 +29,8 @@ import (
 	"gorm.io/gorm"
 
 	"code.sajari.com/docconv/v2"
-	openai "github.com/openai/openai-go/v2"
-	"github.com/openai/openai-go/v2/responses"
+	// openai "github.com/openai/openai-go/v2"
+	// "github.com/openai/openai-go/v2/responses"
 	"github.com/otiai10/gosseract/v2"
 )
 
@@ -573,6 +574,18 @@ type assessmentRequirementItem struct {
 	Description string `json:"description"`
 }
 
+func stripCodeFence(raw string, lang string) string {
+	raw = strings.TrimSpace(raw)
+	if lang != "" {
+		raw = strings.TrimPrefix(raw, "```"+lang)
+	}
+	raw = strings.TrimPrefix(raw, "```")
+	raw = strings.TrimSuffix(raw, "```")
+	return strings.TrimSpace(raw)
+}
+
+/*
+// OpenAI helper functions commented out — report generation now uses Claude:
 func reportChatModelCandidates() []openai.ChatModel {
 	if override := strings.TrimSpace(os.Getenv("OPENAI_CHAT_MODEL")); override != "" {
 		return []openai.ChatModel{
@@ -625,22 +638,26 @@ func chatCompletionWithFallback(ctx context.Context, label string, messages []op
 
 	return nil, lastErr
 }
+*/
 
 func extractAssessmentRequirementsFromAI(proposedDevelopment string) ([]assessmentRequirementItem, error) {
 	prompt := prompts.ExtractAssessmentRequirementsPrompt(proposedDevelopment)
 	// fmt.Println("This is the full prompt sent to AI to extract the accessment requirements", prompt)
-	resp, err := chatCompletionWithFallback(context.Background(), "assessment", []openai.ChatCompletionMessageParamUnion{
-		openai.UserMessage(prompt),
-	})
+	// OpenAI implementation commented out — using Claude instead:
+	// resp, err := chatCompletionWithFallback(context.Background(), "assessment", []openai.ChatCompletionMessageParamUnion{
+	// 	openai.UserMessage(prompt),
+	// })
+	// if err != nil {
+	// 	return nil, fmt.Errorf("openai call failed: %w", err)
+	// }
+	// raw := strings.TrimSpace(resp.Choices[0].Message.Content)
+
+	raw, err := config.ClaudeTextCompletion(prompt)
 	if err != nil {
-		return nil, fmt.Errorf("openai call failed: %w", err)
+		return nil, fmt.Errorf("claude assessment call failed: %w", err)
 	}
 
-	raw := strings.TrimSpace(resp.Choices[0].Message.Content)
-	raw = strings.TrimPrefix(raw, "```json")
-	raw = strings.TrimPrefix(raw, "```")
-	raw = strings.TrimSuffix(raw, "```")
-	raw = strings.TrimSpace(raw)
+	raw = stripCodeFence(raw, "json")
 
 	var items []assessmentRequirementItem
 	if err := json.Unmarshal([]byte(raw), &items); err != nil {
@@ -736,20 +753,22 @@ func extractFieldsAndSummary(text string) (*ProjectFieldSuggestions, error) {
 
 	fmt.Printf("[PROPOSAL] combined extract+summary call (%d chars)\n", len(text))
 
-	resp, err := chatCompletionWithFallback(context.Background(), "proposal-combined", []openai.ChatCompletionMessageParamUnion{
-		openai.UserMessage(prompt),
-	})
-	if err != nil {
-		return nil, fmt.Errorf("openai call failed: %w", err)
-	}
+	// OpenAI implementation commented out — using Claude instead:
+	// resp, err := chatCompletionWithFallback(context.Background(), "proposal-combined", []openai.ChatCompletionMessageParamUnion{
+	// 	openai.UserMessage(prompt),
+	// })
+	// if err != nil {
+	// 	return nil, fmt.Errorf("openai call failed: %w", err)
+	// }
+	// raw := strings.TrimSpace(resp.Choices[0].Message.Content)
 
-	raw := strings.TrimSpace(resp.Choices[0].Message.Content)
+	raw, err := config.ClaudeTextCompletion(prompt)
+	if err != nil {
+		return nil, fmt.Errorf("claude proposal-combined call failed: %w", err)
+	}
 	fmt.Printf("[PROPOSAL] combined response (%d chars)\n", len(raw))
 
-	raw = strings.TrimPrefix(raw, "```json")
-	raw = strings.TrimPrefix(raw, "```")
-	raw = strings.TrimSuffix(raw, "```")
-	raw = strings.TrimSpace(raw)
+	raw = stripCodeFence(raw, "json")
 
 	var result ProjectFieldSuggestions
 	if err := json.Unmarshal([]byte(raw), &result); err != nil {
@@ -764,22 +783,24 @@ func extractFieldsAndSummary(text string) (*ProjectFieldSuggestions, error) {
 func extractProjectFieldsFromProposal(text string) (*ProjectFieldSuggestions, error) {
 	prompt := prompts.ExtractProjectFieldsPrompt(text)
 
-	fmt.Printf("[PROPOSAL FIELDS] sending text to OpenAI (%d chars)\n", len(text))
+	fmt.Printf("[PROPOSAL FIELDS] sending text to Claude (%d chars)\n", len(text))
 
-	resp, err := chatCompletionWithFallback(context.Background(), "proposal-fields", []openai.ChatCompletionMessageParamUnion{
-		openai.UserMessage(prompt),
-	})
+	// OpenAI implementation commented out — using Claude instead:
+	// resp, err := chatCompletionWithFallback(context.Background(), "proposal-fields", []openai.ChatCompletionMessageParamUnion{
+	// 	openai.UserMessage(prompt),
+	// })
+	// if err != nil {
+	// 	return nil, fmt.Errorf("openai call failed: %w", err)
+	// }
+	// raw := strings.TrimSpace(resp.Choices[0].Message.Content)
+
+	raw, err := config.ClaudeTextCompletion(prompt)
 	if err != nil {
-		return nil, fmt.Errorf("openai call failed: %w", err)
+		return nil, fmt.Errorf("claude proposal-fields call failed: %w", err)
 	}
-
-	raw := strings.TrimSpace(resp.Choices[0].Message.Content)
 	fmt.Printf("[PROPOSAL FIELDS] received response (%d chars)\n", len(raw))
 	fmt.Printf("[PROPOSAL FIELDS] raw response: %s\n", raw)
-	raw = strings.TrimPrefix(raw, "```json")
-	raw = strings.TrimPrefix(raw, "```")
-	raw = strings.TrimSuffix(raw, "```")
-	raw = strings.TrimSpace(raw)
+	raw = stripCodeFence(raw, "json")
 
 	var result ProjectFieldSuggestions
 	if err := json.Unmarshal([]byte(raw), &result); err != nil {
@@ -1037,14 +1058,20 @@ func extractTopicsFromAI(text string, templateExists bool) ([]topicItem, error) 
 		prompt = prompts.ExtractTopicsPromptForNoTemplateCase(text)
 	}
 
-	resp, err := chatCompletionWithFallback(context.Background(), "topics", []openai.ChatCompletionMessageParamUnion{
-		openai.UserMessage(prompt),
-	})
-	if err != nil {
-		return nil, fmt.Errorf("openai call failed: %w", err)
-	}
+	// OpenAI implementation commented out — using Claude instead:
+	// resp, err := chatCompletionWithFallback(context.Background(), "topics", []openai.ChatCompletionMessageParamUnion{
+	// 	openai.UserMessage(prompt),
+	// })
+	// if err != nil {
+	// 	return nil, fmt.Errorf("openai call failed: %w", err)
+	// }
+	// raw := strings.TrimSpace(resp.Choices[0].Message.Content)
 
-	raw := strings.TrimSpace(resp.Choices[0].Message.Content)
+	raw, err := config.ClaudeTextCompletion(prompt)
+	if err != nil {
+		return nil, fmt.Errorf("claude topics call failed: %w", err)
+	}
+	raw = stripCodeFence(raw, "json")
 
 	var topics []topicItem
 	if err := json.Unmarshal([]byte(raw), &topics); err != nil {
@@ -1277,14 +1304,20 @@ func chunkText(text string, wordLimit int) []string {
 func summarizeChunk(chunk string, chunkIndex, totalChunks, totalWords int) (string, error) {
 	prompt := prompts.SummarizeChunkPrompt(chunk, chunkIndex, totalChunks, totalWords)
 
-	resp, err := chatCompletionWithFallback(context.Background(), "chunk-summary", []openai.ChatCompletionMessageParamUnion{
-		openai.UserMessage(prompt),
-	})
-	if err != nil {
-		return "", fmt.Errorf("openai chunk call failed: %w", err)
-	}
+	// OpenAI implementation commented out — using Claude instead:
+	// resp, err := chatCompletionWithFallback(context.Background(), "chunk-summary", []openai.ChatCompletionMessageParamUnion{
+	// 	openai.UserMessage(prompt),
+	// })
+	// if err != nil {
+	// 	return "", fmt.Errorf("openai chunk call failed: %w", err)
+	// }
+	// return strings.TrimSpace(resp.Choices[0].Message.Content), nil
 
-	return strings.TrimSpace(resp.Choices[0].Message.Content), nil
+	raw, err := config.ClaudeTextCompletion(prompt)
+	if err != nil {
+		return "", fmt.Errorf("claude chunk call failed: %w", err)
+	}
+	return strings.TrimSpace(raw), nil
 }
 
 func mergeSummaries(summaries []string) (string, error) {
@@ -1292,14 +1325,20 @@ func mergeSummaries(summaries []string) (string, error) {
 
 	prompt := prompts.MergeSummariesPrompt(combined)
 
-	resp, err := chatCompletionWithFallback(context.Background(), "summary-merge", []openai.ChatCompletionMessageParamUnion{
-		openai.UserMessage(prompt),
-	})
-	if err != nil {
-		return "", fmt.Errorf("openai merge call failed: %w", err)
-	}
+	// OpenAI implementation commented out — using Claude instead:
+	// resp, err := chatCompletionWithFallback(context.Background(), "summary-merge", []openai.ChatCompletionMessageParamUnion{
+	// 	openai.UserMessage(prompt),
+	// })
+	// if err != nil {
+	// 	return "", fmt.Errorf("openai merge call failed: %w", err)
+	// }
+	// return strings.TrimSpace(resp.Choices[0].Message.Content), nil
 
-	return strings.TrimSpace(resp.Choices[0].Message.Content), nil
+	raw, err := config.ClaudeTextCompletion(prompt)
+	if err != nil {
+		return "", fmt.Errorf("claude merge call failed: %w", err)
+	}
+	return strings.TrimSpace(raw), nil
 }
 
 type subSectionResult struct {
@@ -1315,6 +1354,17 @@ type sectionResult struct {
 	SubSections []subSectionResult `json:"sub_sections"`
 }
 
+type sectionPromptSubTopic struct {
+	Title string `json:"title"`
+	Order int    `json:"order"`
+}
+
+type sectionPromptTopic struct {
+	Title     string                  `json:"title"`
+	Order     int                     `json:"order"`
+	SubTopics []sectionPromptSubTopic `json:"sub_topics"`
+}
+
 func (s *reportService) GenerateReport(ctx context.Context, projectID uint, title string, UserID uint) (*model.Report, error) {
 	project, err := s.repo.GetProjectByID(ctx, projectID)
 	if err != nil {
@@ -1322,17 +1372,11 @@ func (s *reportService) GenerateReport(ctx context.Context, projectID uint, titl
 	}
 
 	existing, err := s.repo.GetReportByProjectID(ctx, projectID)
-	if err == nil && existing != nil {
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, fmt.Errorf("checking existing report: %w", err)
+	}
+	if existing != nil && existing.Status != model.ReportStatusFailed {
 		return nil, fmt.Errorf("report already exists for this project")
-	}
-
-	report := &model.Report{
-		ProjectID: projectID,
-		Title:     title,
-		Status:    model.ReportStatusPending,
-	}
-	if err := s.repo.CreateReport(ctx, report); err != nil {
-		return nil, fmt.Errorf("creating report: %w", err)
 	}
 
 	topics, err := s.repo.GetSelectedTopicsWithSubTopics(ctx, projectID)
@@ -1343,37 +1387,65 @@ func (s *reportService) GenerateReport(ctx context.Context, projectID uint, titl
 		return nil, fmt.Errorf("no selected topics found for this project")
 	}
 
+	// Reuse a failed report after a provider failure. Complete sections already
+	// saved during a previous attempt are retained and skipped on retry.
+	report := existing
+	if report == nil {
+		report = &model.Report{ProjectID: projectID, Title: title, Status: model.ReportStatusPending}
+		if err := s.repo.CreateReport(ctx, report); err != nil {
+			return nil, fmt.Errorf("creating report: %w", err)
+		}
+	}
+	if err := s.repo.ClaimReportGeneration(ctx, report.ID); err != nil {
+		return nil, fmt.Errorf("starting report generation: %w", err)
+	}
+	report.Status = model.ReportStatusProcessing
+
 	user, err := s.userRepo.GetById(ctx, UserID)
 	writingStyleProfile := "Default writing format: use formal professional engineering report language with clear technical paragraphs, evidence-based recommendations, and consistent geotechnical terminology."
-	if err == nil && strings.TrimSpace(user.WritingStyleProfile) != "" {
+	if err == nil && user != nil && strings.TrimSpace(user.WritingStyleProfile) != "" {
 		writingStyleProfile = strings.TrimSpace(user.WritingStyleProfile)
 	}
 
 	fmt.Println("this is the users writing style format", writingStyleProfile)
 
-	func(r *model.Report, p *model.Project, t []model.ReportTopic) {
-		if err := s.repo.UpdateReportStatus(ctx, r.ID, model.ReportStatusProcessing); err != nil {
-			log.Printf("[REPORT] status update error report=%d: %v", r.ID, err)
+	// Long provider calls must outlive the HTTP request and its client timeout.
+	// Keep the returned report immutable while the background worker updates DB.
+	workerReport := *report
+	workerReport.Sections = append([]model.ReportSection(nil), report.Sections...)
+	workerProject := *project
+	workerTopics := append([]model.ReportTopic(nil), topics...)
+	report.Status = model.ReportStatusProcessing
+	go func() {
+		workerCtx, cancel := context.WithTimeout(context.Background(), 45*time.Minute)
+		defer cancel()
+
+		if err := s.generateSections(workerCtx, &workerReport, &workerProject, workerTopics, writingStyleProfile); err != nil {
+			log.Printf("[REPORT] generation failed report=%d: %v", workerReport.ID, err)
+			statusCtx, statusCancel := context.WithTimeout(context.WithoutCancel(workerCtx), 10*time.Second)
+			defer statusCancel()
+			if statusErr := s.repo.UpdateReportStatus(statusCtx, workerReport.ID, model.ReportStatusFailed); statusErr != nil {
+				log.Printf("[REPORT] failed status update report=%d: %v", workerReport.ID, statusErr)
+			}
 			return
 		}
 
-		if err := s.generateSections(ctx, r, p, t, writingStyleProfile); err != nil {
-			log.Printf("[REPORT] generation failed report=%d: %v", r.ID, err)
-			s.repo.UpdateReportStatus(ctx, r.ID, model.ReportStatusFailed)
+		if err := s.repo.UpdateReportStatus(workerCtx, workerReport.ID, model.ReportStatusCompleted); err != nil {
+			log.Printf("[REPORT] final status update error report=%d: %v", workerReport.ID, err)
+			statusCtx, statusCancel := context.WithTimeout(context.WithoutCancel(workerCtx), 10*time.Second)
+			defer statusCancel()
+			if statusErr := s.repo.UpdateReportStatus(statusCtx, workerReport.ID, model.ReportStatusFailed); statusErr != nil {
+				log.Printf("[REPORT] failed status update report=%d: %v", workerReport.ID, statusErr)
+			}
 			return
 		}
 
-		if err := s.repo.UpdateReportStatus(ctx, r.ID, model.ReportStatusCompleted); err != nil {
-			log.Printf("[REPORT] final status update error report=%d: %v", r.ID, err)
+		if err := s.userRepo.DeductCredits(workerCtx, UserID, 9); err != nil {
+			log.Printf("[CREDITS] deduction error user=%d: %v", UserID, err)
 		}
+		fmt.Printf("[REPORT] completed report=%d\n", workerReport.ID)
+	}()
 
-		fmt.Printf("[REPORT] completed report=%d\n", r.ID)
-	}(report, project, topics)
-
-	// !Deducting the credits
-	if err := s.userRepo.DeductCredits(ctx, UserID, 9); err != nil {
-		log.Printf("[CREDITS] deduction error user=%d: %v", UserID, err)
-	}
 	return report, nil
 }
 
@@ -1447,8 +1519,9 @@ func (s *reportService) generateSections(ctx context.Context,
 	// 	log.Printf("[REPORT] supporting text summarization failed project=%d: %v", project.ID, err)
 	// }
 	if !strings.Contains(strings.ToLower(labTablesHTML), "<table") || strings.TrimSpace(labTablesHTML) == "" {
-		// fallbackHTML := fallbackLabTablesHTMLFromAI(summarizedSupportingText)
-		fallbackHTML := fallbackLabTablesHTMLFromAIFiles(labPDFPaths)
+		// Text was already extracted successfully above. Use it directly so the
+		// fallback also works with gateways that do not process PDF attachments.
+		fallbackHTML := fallbackLabTablesHTMLFromAI(strings.Join(supportingTexts, "\n\n"))
 		if fallbackHTML != "" {
 			fmt.Println("This is the fallback", fallbackHTML)
 			labTablesHTML = fallbackHTML
@@ -1458,25 +1531,15 @@ func (s *reportService) generateSections(ctx context.Context,
 
 	projectContext := buildProjectContext(project, labTablesHTML, supportingTexts...)
 
-	type subTopicContext struct {
-		Title string `json:"title"`
-		Order int    `json:"order"`
-	}
-	type topicContext struct {
-		Title     string            `json:"title"`
-		Order     int               `json:"order"`
-		SubTopics []subTopicContext `json:"sub_topics"`
-	}
-
-	var topicList []topicContext
+	var topicList []sectionPromptTopic
 	for _, t := range topics {
-		tc := topicContext{
+		tc := sectionPromptTopic{
 			Title:     t.Title,
 			Order:     t.Order,
-			SubTopics: []subTopicContext{},
+			SubTopics: []sectionPromptSubTopic{},
 		}
 		for _, sub := range t.SubTopics {
-			tc.SubTopics = append(tc.SubTopics, subTopicContext{
+			tc.SubTopics = append(tc.SubTopics, sectionPromptSubTopic{
 				Title: sub.Title,
 				Order: sub.Order,
 			})
@@ -1489,42 +1552,44 @@ func (s *reportService) generateSections(ctx context.Context,
 		return fmt.Errorf("marshaling topic list: %w", err)
 	}
 
-	fmt.Printf("[REPORT] sending %d topics to AI in single call report=%d\n", len(topics), report.ID)
+	fmt.Printf("[REPORT] streaming %d topics from AI report=%d\n", len(topics), report.ID)
 
-	projectContext = trimTextForAI(projectContext, maxProjectContextChars)
-	sections, err := generateAllSectionsFromAI(projectContext, string(topicListJSON), writingStyleProfile)
-	if err != nil {
-		return fmt.Errorf("AI generation failed: %w", err)
+	completedOrders := make(map[int]bool, len(report.Sections))
+	for _, section := range report.Sections {
+		completedOrders[section.Order] = true
 	}
-
-	fmt.Printf("[REPORT] AI returned %d sections report=%d\n", len(sections), report.ID)
-
-	for _, sec := range sections {
+	saveSection := func(sec sectionResult) error {
+		ensureSiteImagesPlaceholder([]sectionResult{sec})
 		section := &model.ReportSection{
 			ReportID:    report.ID,
 			Title:       sec.Title,
 			Order:       sec.Order,
 			ContentHTML: sec.ContentHTML,
 		}
-		if err := s.repo.CreateReportSection(ctx, section); err != nil {
-			log.Printf("[REPORT] save section error title=%s: %v", sec.Title, err)
-			continue
-		}
-		fmt.Printf("[REPORT] section saved title=%s sectionID=%d\n", sec.Title, section.ID)
-
+		subSections := make([]model.ReportSubSection, 0, len(sec.SubSections))
 		for _, sub := range sec.SubSections {
-			subSection := &model.ReportSubSection{
-				SectionID:   section.ID,
+			subSections = append(subSections, model.ReportSubSection{
 				Title:       sub.Title,
 				Order:       sub.Order,
 				ContentHTML: sub.ContentHTML,
-			}
-			if err := s.repo.CreateReportSubSection(ctx, subSection); err != nil {
-				log.Printf("[REPORT] save subsection error title=%s: %v", sub.Title, err)
-				continue
-			}
-			fmt.Printf("[REPORT] subsection saved title=%s\n", sub.Title)
+			})
 		}
+		if err := s.repo.CreateReportSectionWithSubSections(ctx, section, subSections); err != nil {
+			return fmt.Errorf("saving section %q and its subsections: %w", sec.Title, err)
+		}
+		report.Sections = append(report.Sections, *section)
+		completedOrders[sec.Order] = true
+		fmt.Printf("[REPORT] section saved title=%s sectionID=%d subsections=%d\n", sec.Title, section.ID, len(subSections))
+		return nil
+	}
+	sections, err := generateAllSectionsFromAI(projectContext, string(topicListJSON), writingStyleProfile, completedOrders, saveSection)
+	if err != nil {
+		return fmt.Errorf("AI generation failed: %w", err)
+	}
+
+	fmt.Printf("[REPORT] AI returned %d sections report=%d\n", len(sections), report.ID)
+	if len(report.Sections) != len(topics) {
+		return fmt.Errorf("saved %d complete sections for %d topics; refusing incomplete report", len(report.Sections), len(topics))
 	}
 
 	return nil
@@ -1685,30 +1750,27 @@ Here is the raw extracted text from the lab report PDFs:
 </lab_report_text>
 `, "{{RAW_PDF_TEXT}}", rawText)
 
-	// Claude implementation commented out — using OpenAI instead:
-	// raw, err := config.ClaudeTextCompletion(prompt)
+	raw, err := config.ClaudeTextCompletionStreaming(prompt)
+	if err != nil {
+		log.Printf("[REPORT] fallback lab Claude call failed: %v", err)
+		return ""
+	}
+
+	// OpenAI implementation commented out — using Claude instead:
+	// resp, err := chatCompletionWithFallback(context.Background(), "fallback-lab-html", []openai.ChatCompletionMessageParamUnion{
+	// 	openai.UserMessage(prompt),
+	// })
 	// if err != nil {
-	// 	log.Printf("[REPORT] fallback lab Claude call failed: %v", err)
+	// 	log.Printf("[REPORT] fallback lab OpenAI call failed: %v", err)
 	// 	return ""
 	// }
+	// if len(resp.Choices) == 0 {
+	// 	log.Printf("[REPORT] fallback lab OpenAI returned no choices")
+	// 	return ""
+	// }
+	// raw := strings.TrimSpace(resp.Choices[0].Message.Content)
 
-	resp, err := chatCompletionWithFallback(context.Background(), "fallback-lab-html", []openai.ChatCompletionMessageParamUnion{
-		openai.UserMessage(prompt),
-	})
-	if err != nil {
-		log.Printf("[REPORT] fallback lab OpenAI call failed: %v", err)
-		return ""
-	}
-	if len(resp.Choices) == 0 {
-		log.Printf("[REPORT] fallback lab OpenAI returned no choices")
-		return ""
-	}
-	raw := strings.TrimSpace(resp.Choices[0].Message.Content)
-
-	raw = strings.TrimPrefix(raw, "```html")
-	raw = strings.TrimPrefix(raw, "```")
-	raw = strings.TrimSuffix(raw, "```")
-	raw = strings.TrimSpace(raw)
+	raw = stripCodeFence(raw, "html")
 
 	if !strings.Contains(strings.ToLower(raw), "<table") {
 		log.Printf("[REPORT] fallback lab AI returned no tables")
@@ -1852,23 +1914,20 @@ Data mapping:
 
 Please extract the necessary information from the attached PDF documents.`
 
-	// Claude implementation commented out — using OpenAI Responses API instead:
-	// raw, err := config.ClaudeDocumentCompletion(prompt, pdfPaths)
-	// if err != nil {
-	// 	log.Printf("[REPORT] fallback lab document Claude call failed: %v", err)
-	// 	return ""
-	// }
-
-	raw, err := openAIDocumentCompletion(prompt, pdfPaths)
+	raw, err := config.ClaudeDocumentCompletion(prompt, pdfPaths)
 	if err != nil {
-		log.Printf("[REPORT] fallback lab document OpenAI call failed: %v", err)
+		log.Printf("[REPORT] fallback lab document Claude call failed: %v", err)
 		return ""
 	}
 
-	raw = strings.TrimPrefix(raw, "```html")
-	raw = strings.TrimPrefix(raw, "```")
-	raw = strings.TrimSuffix(raw, "```")
-	raw = strings.TrimSpace(raw)
+	// OpenAI Responses implementation commented out — using Claude instead:
+	// raw, err := openAIDocumentCompletion(prompt, pdfPaths)
+	// if err != nil {
+	// 	log.Printf("[REPORT] fallback lab document OpenAI call failed: %v", err)
+	// 	return ""
+	// }
+
+	raw = stripCodeFence(raw, "html")
 
 	if !strings.Contains(strings.ToLower(raw), "<table") {
 		log.Printf("[REPORT] fallback lab AI returned no tables")
@@ -1878,6 +1937,8 @@ Please extract the necessary information from the attached PDF documents.`
 	return raw
 }
 
+/*
+// OpenAI PDF upload helper commented out — using ClaudeDocumentCompletion instead:
 func openAIDocumentCompletion(prompt string, pdfPaths []string) (string, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
 	defer cancel()
@@ -1949,6 +2010,7 @@ func openAIDocumentCompletion(prompt string, pdfPaths []string) (string, error) 
 
 	return "", lastErr
 }
+*/
 
 func renderLabTablesHTML(records []*LabRecord) string {
 	if len(records) == 0 {
@@ -2010,28 +2072,185 @@ func renderLabTablesHTML(records []*LabRecord) string {
 	return buf.String()
 }
 
-func generateAllSectionsFromAI(projectContext string, topicListJSON string, writingStyleProfile string) ([]sectionResult, error) {
-	prompt := prompts.GenerateAllSectionsPrompt(projectContext, string(topicListJSON), writingStyleProfile)
-
-	resp, err := chatCompletionWithFallback(context.Background(), "report-sections", []openai.ChatCompletionMessageParamUnion{
-		openai.UserMessage(prompt),
-	})
-	if err != nil {
-		return nil, fmt.Errorf("openai call failed: %w", err)
+func generateAllSectionsFromAI(projectContext string, topicListJSON string, writingStyleProfile string, completedOrders map[int]bool, saveSection func(sectionResult) error) ([]sectionResult, error) {
+	var topics []sectionPromptTopic
+	if err := json.Unmarshal([]byte(topicListJSON), &topics); err != nil {
+		return nil, fmt.Errorf("failed to parse report topics: %w", err)
+	}
+	if len(topics) == 0 {
+		return nil, fmt.Errorf("no report topics to generate")
 	}
 
-	raw := strings.TrimSpace(resp.Choices[0].Message.Content)
-	raw = strings.TrimPrefix(raw, "```json")
-	raw = strings.TrimPrefix(raw, "```")
-	raw = strings.TrimSuffix(raw, "```")
-	raw = strings.TrimSpace(raw)
+	sections := make([]sectionResult, 0, len(topics))
+	for i, topic := range topics {
+		if completedOrders[topic.Order] {
+			log.Printf("[REPORT] skipping completed section %d/%d title=%q", i+1, len(topics), topic.Title)
+			continue
+		}
+		log.Printf("[REPORT] generating section %d/%d title=%q", i+1, len(topics), topic.Title)
 
-	var sections []sectionResult
-	if err := json.Unmarshal([]byte(raw), &sections); err != nil {
-		return nil, fmt.Errorf("failed to parse sections JSON: %w, raw: %s", err, raw)
+		var section sectionResult
+		var err error
+		if len(topic.SubTopics) > 5 {
+			log.Printf("[REPORT] splitting large section %q across subtopic calls (%d subtopics)", topic.Title, len(topic.SubTopics))
+			section, err = generateTopicWithSubtopicChunks(projectContext, topic, writingStyleProfile)
+		} else {
+			section, err = requestReportTopicFromAI(projectContext, topic, writingStyleProfile)
+			if err != nil && strings.Contains(strings.ToLower(err.Error()), "max_tokens") && len(topic.SubTopics) > 0 {
+				log.Printf("[REPORT] section %q exceeded max_tokens; retrying in subtopic calls", topic.Title)
+				section, err = generateTopicWithSubtopicChunks(projectContext, topic, writingStyleProfile)
+			}
+		}
+		if err != nil {
+			return nil, fmt.Errorf("claude report section %d/%d (%q) failed: %w", i+1, len(topics), topic.Title, err)
+		}
+		if strings.TrimSpace(section.ContentHTML) == "" {
+			return nil, fmt.Errorf("AI returned empty content for section %q", topic.Title)
+		}
+		if len(section.SubSections) != len(topic.SubTopics) {
+			return nil, fmt.Errorf("AI returned %d subsections for section %q; expected %d", len(section.SubSections), topic.Title, len(topic.SubTopics))
+		}
+		section.Title = topic.Title
+		section.Order = topic.Order
+		for j := range section.SubSections {
+			if strings.TrimSpace(section.SubSections[j].ContentHTML) == "" {
+				return nil, fmt.Errorf("AI returned empty content for subsection %q in section %q", topic.SubTopics[j].Title, topic.Title)
+			}
+			section.SubSections[j].Title = topic.SubTopics[j].Title
+			section.SubSections[j].Order = topic.SubTopics[j].Order
+		}
+		sections = append(sections, section)
+		if saveSection != nil {
+			if err := saveSection(section); err != nil {
+				return nil, fmt.Errorf("save report section %q: %w", topic.Title, err)
+			}
+		}
 	}
-
 	return sections, nil
+}
+
+func requestReportTopicFromAI(projectContext string, topic sectionPromptTopic, writingStyleProfile string) (sectionResult, error) {
+	topicJSON, err := json.Marshal([]sectionPromptTopic{topic})
+	if err != nil {
+		return sectionResult{}, fmt.Errorf("marshal report topic %q: %w", topic.Title, err)
+	}
+	prompt := prompts.GenerateAllSectionsPrompt(projectContext, string(topicJSON), writingStyleProfile)
+	raw, err := config.ClaudeTextCompletionStreaming(prompt)
+	if err != nil {
+		return sectionResult{}, err
+	}
+	generated, err := parseGeneratedSections(stripCodeFence(raw, "json"))
+	if err != nil {
+		return sectionResult{}, fmt.Errorf("parse response: %w", err)
+	}
+	if len(generated) != 1 {
+		return sectionResult{}, fmt.Errorf("AI returned %d sections for requested topic %q; expected exactly one", len(generated), topic.Title)
+	}
+	return generated[0], nil
+}
+
+// generateTopicWithSubtopicChunks avoids the provider's output-token ceiling
+// for large sections. It asks for at most two subsections at a time, and retries
+// a failed chunk one subsection at a time before returning an error.
+func generateTopicWithSubtopicChunks(projectContext string, topic sectionPromptTopic, writingStyleProfile string) (sectionResult, error) {
+	if len(topic.SubTopics) == 0 {
+		return sectionResult{}, fmt.Errorf("section %q has no subsections to split", topic.Title)
+	}
+	merged := sectionResult{Title: topic.Title, Order: topic.Order}
+	for start := 0; start < len(topic.SubTopics); start += 2 {
+		end := start + 2
+		if end > len(topic.SubTopics) {
+			end = len(topic.SubTopics)
+		}
+		chunkTopic := topic
+		chunkTopic.SubTopics = topic.SubTopics[start:end]
+		chunk, err := requestReportTopicFromAI(projectContext, chunkTopic, writingStyleProfile)
+		if err != nil || len(chunk.SubSections) != len(chunkTopic.SubTopics) {
+			if len(chunkTopic.SubTopics) == 1 {
+				if err != nil {
+					return sectionResult{}, fmt.Errorf("subtopic %q failed: %w", chunkTopic.SubTopics[0].Title, err)
+				}
+				return sectionResult{}, fmt.Errorf("AI returned %d subsections for %q; expected 1", len(chunk.SubSections), chunkTopic.SubTopics[0].Title)
+			}
+			chunk, err = generateTopicOneSubtopicAtATime(projectContext, chunkTopic, writingStyleProfile)
+			if err != nil {
+				return sectionResult{}, err
+			}
+		}
+		if start == 0 {
+			merged.ContentHTML = chunk.ContentHTML
+		}
+		merged.SubSections = append(merged.SubSections, chunk.SubSections...)
+	}
+	return merged, nil
+}
+
+func generateTopicOneSubtopicAtATime(projectContext string, topic sectionPromptTopic, writingStyleProfile string) (sectionResult, error) {
+	merged := sectionResult{Title: topic.Title, Order: topic.Order}
+	for _, subtopic := range topic.SubTopics {
+		oneTopic := topic
+		oneTopic.SubTopics = []sectionPromptSubTopic{subtopic}
+		section, err := requestReportTopicFromAI(projectContext, oneTopic, writingStyleProfile)
+		if err != nil {
+			return sectionResult{}, fmt.Errorf("subtopic %q failed: %w", subtopic.Title, err)
+		}
+		if len(section.SubSections) != 1 {
+			return sectionResult{}, fmt.Errorf("AI returned %d subsections for %q; expected 1", len(section.SubSections), subtopic.Title)
+		}
+		if len(merged.SubSections) == 0 {
+			merged.ContentHTML = section.ContentHTML
+		}
+		merged.SubSections = append(merged.SubSections, section.SubSections[0])
+	}
+	return merged, nil
+}
+
+func parseGeneratedSections(raw string) ([]sectionResult, error) {
+	var sections []sectionResult
+	if err := json.Unmarshal([]byte(raw), &sections); err == nil {
+		return sections, nil
+	}
+
+	var wrapped struct {
+		Sections []sectionResult `json:"sections"`
+		Section  *sectionResult  `json:"section"`
+	}
+	if err := json.Unmarshal([]byte(raw), &wrapped); err == nil {
+		if len(wrapped.Sections) > 0 {
+			return wrapped.Sections, nil
+		}
+		if wrapped.Section != nil {
+			return []sectionResult{*wrapped.Section}, nil
+		}
+	}
+
+	var single sectionResult
+	if err := json.Unmarshal([]byte(raw), &single); err == nil && strings.TrimSpace(single.Title) != "" {
+		return []sectionResult{single}, nil
+	}
+	return nil, fmt.Errorf("response was not a JSON array or a single section object")
+}
+
+func ensureSiteImagesPlaceholder(sections []sectionResult) {
+	const placeholder = "<site_images></site_images>"
+	for i := range sections {
+		sections[i].ContentHTML = strings.ReplaceAll(sections[i].ContentHTML, placeholder, "")
+		for j := range sections[i].SubSections {
+			sections[i].SubSections[j].ContentHTML = strings.ReplaceAll(sections[i].SubSections[j].ContentHTML, placeholder, "")
+		}
+	}
+	for i := range sections {
+		if strings.Contains(strings.ToLower(sections[i].Title), "site description") {
+			sections[i].ContentHTML = strings.TrimSpace(sections[i].ContentHTML) + placeholder
+			return
+		}
+		for j := range sections[i].SubSections {
+			if strings.Contains(strings.ToLower(sections[i].SubSections[j].Title), "site description") {
+				sections[i].SubSections[j].ContentHTML = strings.TrimSpace(sections[i].SubSections[j].ContentHTML) + placeholder
+				return
+			}
+		}
+	}
 }
 
 func extractTablesFromText(text string) []string {
@@ -2137,6 +2356,11 @@ func buildProjectContext(p *model.Project, labTablesHTML string, supportingTexts
 	} else if p.SupportingFileSummary != "" {
 		sb.WriteString(fmt.Sprintf("\n=== SUPPORTING DOCUMENT SUMMARY ===\n%s\n", p.SupportingFileSummary))
 	}
+	// Apply the narrative/source-text budget before appending structured tables,
+	// so truncation cannot silently remove rows or leave half an HTML table.
+	boundedContext := trimTextForAI(sb.String(), maxProjectContextChars)
+	sb.Reset()
+	sb.WriteString(boundedContext)
 	if labTablesHTML != "" {
 		sb.WriteString("\n=== PRE-EXTRACTED LABORATORY RESULT TABLES (AUTHORITATIVE — EMBED VERBATIM) ===\n")
 		sb.WriteString("CRITICAL: These HTML tables are final authoritative lab data. You MUST embed them verbatim into the laboratory testing section content_html. Do NOT recreate, summarise, restyle, or omit them.\n")
@@ -2396,50 +2620,53 @@ func extractTOCContext(text string, wordLimit int) string {
 }
 
 func generateSiteDescriptionFromAI(imagePath string, additionalContext string) (string, error) {
-	client := config.NewChatGPTClient()
-
 	prompt := prompts.GenerateSiteDescriptionPrompt(additionalContext)
-
-	// Read and base64 encode the local image file
-	imageData, err := os.ReadFile(imagePath)
-	if err != nil {
-		return "", fmt.Errorf("failed to read site image: %w", err)
-	}
-	base64Image := base64.StdEncoding.EncodeToString(imageData)
 	mimeType := detectImageMimeType(imagePath)
-	dataURL := fmt.Sprintf("data:%s;base64,%s", mimeType, base64Image)
 
-	resp, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model: openai.ChatModelGPT4o,
-		Messages: []openai.ChatCompletionMessageParamUnion{
-			{
-				OfUser: &openai.ChatCompletionUserMessageParam{
-					Content: openai.ChatCompletionUserMessageParamContentUnion{
-						OfArrayOfContentParts: []openai.ChatCompletionContentPartUnionParam{
-							{
-								OfText: &openai.ChatCompletionContentPartTextParam{
-									Text: prompt,
-								},
-							},
-							{
-								OfImageURL: &openai.ChatCompletionContentPartImageParam{
-									ImageURL: openai.ChatCompletionContentPartImageImageURLParam{
-										URL: dataURL,
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-	})
+	// OpenAI vision implementation commented out — using Claude instead:
+	// client := config.NewChatGPTClient()
+	// imageData, err := os.ReadFile(imagePath)
+	// if err != nil {
+	// 	return "", fmt.Errorf("failed to read site image: %w", err)
+	// }
+	// base64Image := base64.StdEncoding.EncodeToString(imageData)
+	// dataURL := fmt.Sprintf("data:%s;base64,%s", mimeType, base64Image)
+	// resp, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
+	// 	Model: openai.ChatModelGPT4o,
+	// 	Messages: []openai.ChatCompletionMessageParamUnion{
+	// 		{
+	// 			OfUser: &openai.ChatCompletionUserMessageParam{
+	// 				Content: openai.ChatCompletionUserMessageParamContentUnion{
+	// 					OfArrayOfContentParts: []openai.ChatCompletionContentPartUnionParam{
+	// 						{
+	// 							OfText: &openai.ChatCompletionContentPartTextParam{
+	// 								Text: prompt,
+	// 							},
+	// 						},
+	// 						{
+	// 							OfImageURL: &openai.ChatCompletionContentPartImageParam{
+	// 								ImageURL: openai.ChatCompletionContentPartImageImageURLParam{
+	// 									URL: dataURL,
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 		},
+	// 	},
+	// })
+	// if err != nil {
+	// 	return "", fmt.Errorf("openai call failed: %w", err)
+	// }
+	// siteDescription := strings.TrimSpace(resp.Choices[0].Message.Content)
+	// return siteDescription, nil
+
+	siteDescription, err := config.ClaudeImageCompletion(prompt, imagePath, mimeType)
 	if err != nil {
-		return "", fmt.Errorf("openai call failed: %w", err)
+		return "", fmt.Errorf("claude site description call failed: %w", err)
 	}
-
-	siteDescription := strings.TrimSpace(resp.Choices[0].Message.Content)
-	return siteDescription, nil
+	return strings.TrimSpace(siteDescription), nil
 }
 
 func detectImageMimeType(filePath string) string {
@@ -2737,19 +2964,20 @@ REPORTS:
 
 %s
 `, text)
-	resp, err := chatCompletionWithFallback(context.Background(), "writing-style", []openai.ChatCompletionMessageParamUnion{
-		openai.UserMessage(prompt),
-	})
+	// OpenAI implementation commented out — using Claude instead:
+	// resp, err := chatCompletionWithFallback(context.Background(), "writing-style", []openai.ChatCompletionMessageParamUnion{
+	// 	openai.UserMessage(prompt),
+	// })
+	// if err != nil {
+	// 	return "", fmt.Errorf("openai call failed: %w", err)
+	// }
+	// raw := strings.TrimSpace(resp.Choices[0].Message.Content)
 
+	raw, err := config.ClaudeTextCompletion(prompt)
 	if err != nil {
-		return "", fmt.Errorf("openai call failed: %w", err)
+		return "", fmt.Errorf("claude writing-style call failed: %w", err)
 	}
-
-	raw := strings.TrimSpace(resp.Choices[0].Message.Content)
-	raw = strings.TrimPrefix(raw, "```json")
-	raw = strings.TrimPrefix(raw, "```")
-	raw = strings.TrimSuffix(raw, "```")
-	raw = strings.TrimSpace(raw)
+	raw = stripCodeFence(raw, "json")
 
 	return raw, nil
 }

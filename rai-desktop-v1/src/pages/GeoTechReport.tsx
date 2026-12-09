@@ -130,6 +130,38 @@ const GEOTECH_STEPS = [
   },
 ];
 
+const formatGeneratedReportHtml = (report: any): string => {
+  const sections = report?.Sections ?? report?.sections;
+  if (!Array.isArray(sections)) return "";
+
+  return sections
+    .slice()
+    .sort((a: any, b: any) => (a.Order ?? a.order ?? 0) - (b.Order ?? b.order ?? 0))
+    .map((section: any) => {
+      const sectionOrder = section.Order ?? section.order ?? "";
+      const sectionTitle = section.Title ?? section.title ?? "";
+      let html = `<h2>${sectionOrder ? `${sectionOrder}.0 ` : ""}${sectionTitle}</h2>\n`;
+      html += section.ContentHTML ?? section.content_html ?? "";
+
+      const subsections = section.SubSections ?? section.sub_sections;
+      if (Array.isArray(subsections)) {
+        html += subsections
+          .slice()
+          .sort((a: any, b: any) => (a.Order ?? a.order ?? 0) - (b.Order ?? b.order ?? 0))
+          .map((subsection: any) => {
+            const subsectionOrder = subsection.Order ?? subsection.order ?? "";
+            const subsectionTitle = subsection.Title ?? subsection.title ?? "";
+            const headingOrder =
+              sectionOrder && subsectionOrder ? `${sectionOrder}.${subsectionOrder} ` : "";
+            return `<h3>${headingOrder}${subsectionTitle}</h3>\n${subsection.ContentHTML ?? subsection.content_html ?? ""}`;
+          })
+          .join("\n");
+      }
+      return html;
+    })
+    .join("\n");
+};
+
 // Component mapping for different steps
 // STEP_COMPONENTS replaced by renderStepComponent function inside the component
 
@@ -230,10 +262,46 @@ export default function GeoTechReport() {
 
   // ─── Smart sidebar step-change: fetch topics when jumping to 'topics' ─────
   const handleStepChange = async (stepId: string) => {
-    if (stepId === "topics" && activeProjectId) {
-      await fetchTopicsForProject(activeProjectId);
+    try {
+      if (stepId === "topics" && activeProjectId) {
+        await fetchTopicsForProject(activeProjectId);
+      }
+
+      if (stepId === "review-generate") {
+        if (!activeProjectId) {
+          throw new Error("Project ID is missing. Reopen the project before viewing its draft.");
+        }
+        const apiClient = FetchClient.create();
+        const response = await apiClient.get(
+          `/report/project/${activeProjectId}/report`,
+        );
+        const data = await response.json();
+        const report = data.report;
+        const status = String(report?.Status ?? report?.status ?? "").toLowerCase();
+
+        if (status !== "completed") {
+          throw new Error(
+            status === "failed" ?
+              "Report generation failed. Return to Topics Selection to retry."
+            : "The report is not complete yet. Finish generation before opening the draft.",
+          );
+        }
+
+        const content = formatGeneratedReportHtml(report);
+        if (!content.trim()) {
+          throw new Error("The completed report contains no generated sections.");
+        }
+        setGeneratedReportHtml(content);
+      }
+
+      setActiveStep(stepId);
+    } catch (error: any) {
+      toast({
+        type: "error",
+        title: "Could not open report draft",
+        description: error?.message || "The generated report could not be loaded.",
+      });
     }
-    setActiveStep(stepId);
   };
 
   const renderStepComponent = () => {
@@ -488,40 +556,40 @@ export default function GeoTechReport() {
           { "Content-Type": "application/json" },
         );
 
-        // 2. Fetch the generated report data
-        const reportResponse = await apiClient.get(
-          `/report/project/${activeProjectId}/report`,
-        );
-        const fetchedReportData = await reportResponse.json();
-
-        console.log("Generated Report Data:", fetchedReportData);
-
-        if (fetchedReportData.report) {
-          const report = fetchedReportData.report;
-          // Format Date for Title or use an explicit title
-          let formattedHtml = ``;
-          // formattedHtml += `<p style="color: #64748b">Report ID: ${report.ID} | Project ID: ${report.ProjectID}</p>\n<hr>\n`;
-
-          if (report.Sections && Array.isArray(report.Sections)) {
-            report.Sections.sort((a: any, b: any) => a.Order - b.Order).forEach(
-              (sec: any) => {
-                formattedHtml += `<h2>${sec.Order || ""}.0 ${sec.Title}</h2>\n`;
-                if (sec.ContentHTML) formattedHtml += `${sec.ContentHTML}\n`;
-
-                if (sec.SubSections && Array.isArray(sec.SubSections)) {
-                  sec.SubSections.sort(
-                    (a: any, b: any) => a.Order - b.Order,
-                  ).forEach((sub: any) => {
-                    formattedHtml += `<h3>${sec.Order || ""}.${sub.Order || ""} ${sub.Title}</h3>\n`;
-                    if (sub.ContentHTML)
-                      formattedHtml += `${sub.ContentHTML}\n`;
-                  });
-                }
-              },
+        // Report generation runs in the background because one Claude call per
+        // section can take several minutes. Poll until every section is saved.
+        const deadline = Date.now() + 45 * 60 * 1000;
+        let report: any = null;
+        while (Date.now() < deadline) {
+          const reportResponse = await apiClient.get(
+            `/report/project/${activeProjectId}/report`,
+          );
+          const fetchedReportData = await reportResponse.json();
+          report = fetchedReportData.report;
+          if (!report) {
+            throw new Error("The report was not found after generation started.");
+          }
+          const status = String(report.Status ?? report.status ?? "").toLowerCase();
+          if (status === "completed") break;
+          if (status === "failed") {
+            throw new Error(
+              "Report generation failed. Your completed sections were saved; retry generation to continue from the remaining sections.",
             );
           }
-          setGeneratedReportHtml(formattedHtml);
+          await new Promise((resolve) => setTimeout(resolve, 5000));
         }
+        if (!report || String(report.Status ?? report.status ?? "").toLowerCase() !== "completed") {
+          throw new Error(
+            "Report generation is taking longer than expected. Reopen the project to check its status.",
+          );
+        }
+
+        console.log("Generated Report Data:", report);
+        const formattedHtml = formatGeneratedReportHtml(report);
+        if (!formattedHtml.trim()) {
+          throw new Error("Generation completed, but the report contains no sections.");
+        }
+        setGeneratedReportHtml(formattedHtml);
 
         if (currentIndex < GEOTECH_STEPS.length - 1) {
           setActiveStep(GEOTECH_STEPS[currentIndex + 1].id);

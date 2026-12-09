@@ -90,6 +90,7 @@ export function GeoTechEditor({
   onDocControlUpdate,
 }: GeoTechEditorProps) {
   const printableRef = useRef<HTMLDivElement>(null);
+  const editorScrollRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
   const hasLoadedProjectInfoRef = useRef<string | null>(null);
@@ -391,6 +392,37 @@ export function GeoTechEditor({
       onUpdate?.(editor.getHTML());
     },
   });
+
+  // Tiptap reads `content` when the editor is created. If a completed report
+  // arrives after the editor mounted, populate the still-empty draft without
+  // replacing any text the user has already edited.
+  useEffect(() => {
+    if (!editor || !initialContent || !editor.isEmpty) return;
+
+    editor.commands.setContent(initialContent, { emitUpdate: false });
+    setHasSiteImagesTag(initialContent.includes("<site_images"));
+  }, [editor, initialContent]);
+
+  useEffect(() => {
+    if (!editor || !initialContent) return;
+
+    const timer = window.setTimeout(() => {
+      const container = editorScrollRef.current;
+      const firstReportHeading = printableRef.current?.querySelector(
+        ".ProseMirror h2",
+      );
+      if (!container || !firstReportHeading) return;
+
+      const targetTop =
+        firstReportHeading.getBoundingClientRect().top -
+        container.getBoundingClientRect().top +
+        container.scrollTop -
+        24;
+      container.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+    }, 500);
+
+    return () => window.clearTimeout(timer);
+  }, [editor, initialContent]);
 
   // ── Print handler ─────────────────────────────────────────────────────────
   const handlePrint = useReactToPrint({
@@ -756,7 +788,10 @@ export function GeoTechEditor({
         </div>
 
         {/* ── Scrollable editor canvas ────────────────────────────────────── */}
-        <div className="flex-1 overflow-y-auto w-full pt-8 pb-40 px-4 z-10 custom-scrollbar">
+        <div
+          ref={editorScrollRef}
+          className="flex-1 overflow-y-auto w-full pt-8 pb-40 px-4 z-10 custom-scrollbar"
+        >
           <div
             ref={printableRef}
             className="print:shadow-none print:border-none print:m-0 print:p-0 mx-auto w-full max-w-[794px] print:max-w-none print:w-full bg-[#ffffff] text-[#0f172a] shadow-[0_4px_24px_rgba(0,0,0,0.04),0_1px_3px_rgba(0,0,0,0.02)] rounded-sm border border-[#e2e8f0]"
