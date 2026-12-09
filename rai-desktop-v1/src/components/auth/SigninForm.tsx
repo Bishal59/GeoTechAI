@@ -75,7 +75,7 @@ export const LoginForm = ({
               <Input
                 id="email"
                 type="email"
-                placeholder="you@example.com"
+                placeholder="name@company.com.np"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required

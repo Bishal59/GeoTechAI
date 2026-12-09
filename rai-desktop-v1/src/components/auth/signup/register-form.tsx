@@ -229,7 +229,7 @@ export function RegisterForm({
           <Label className="text-white">Email Address</Label>
           <Input
             type="email"
-            placeholder="john@example.com"
+            placeholder="aarav@company.com.np"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={isLoading}

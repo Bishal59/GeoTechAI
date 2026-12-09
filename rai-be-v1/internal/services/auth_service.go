@@ -143,6 +143,7 @@ func (u *userService) Register(ctx context.Context, email string, password strin
 		PasswordHash:    string(hashPassword),
 		Provider:        constants.ProviderEmail,
 		TermsAcceptedAt: &now,
+		Credits:         100,
 		GeotechReport:   geotechReport,
 		PdfAnnotator:    pdfAnnotator,
 	}

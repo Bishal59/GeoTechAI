@@ -51,7 +51,7 @@ export function StepThree({ value, onChange, onNext, onBack }: StepThreeProps) {
           </Label>
           <Input
             id="phoneNumber"
-            placeholder="0412345678"
+            placeholder="9841234567"
             value={value}
             onChange={(e) => handlePhoneChange(e.target.value)}
             inputMode="numeric"

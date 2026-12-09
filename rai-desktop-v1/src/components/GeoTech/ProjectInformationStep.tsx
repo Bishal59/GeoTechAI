@@ -271,7 +271,7 @@ export default function ProjectInformationStep({
           <div>
             <RequiredLabel>Client Name</RequiredLabel>
             <Input
-              placeholder="e.g. Acme Corp"
+              placeholder="e.g. Nepal Infra Pvt. Ltd."
               className={`border-gray-700 ${errors.client_name ? "border-red-500" : ""}`}
               value={data.client_name}
               onChange={(e) => updateData({ client_name: e.target.value })}
@@ -358,7 +358,7 @@ export default function ProjectInformationStep({
           <div>
             <label className="block text-sm font-medium mb-2">Street Number</label>
             <Input
-              placeholder="e.g. George Street"
+              placeholder="e.g. Durbar Marg"
               className={`border-gray-700 ${errors.street_name ? "border-red-500" : ""}`}
               value={data.street_name || ""}
               onChange={(e) => updateData({ street_name: e.target.value })}
@@ -629,7 +629,7 @@ export default function ProjectInformationStep({
           <div>
             <RequiredLabel>Lead Author</RequiredLabel>
             <Input
-              placeholder="Marcus Aurelius, P.E."
+              placeholder="Er. Rajesh Shrestha, P.E."
               className={`border-gray-700 ${errors.lead_author ? "border-red-500" : ""}`}
               value={data.lead_author}
               onChange={(e) => updateData({ lead_author: e.target.value })}
@@ -643,7 +643,7 @@ export default function ProjectInformationStep({
               Technical Reviewer
             </label>
             <Input
-              placeholder="Marcus Aurelius, P.E."
+              placeholder="Er. Sita Adhikari, P.E."
               className="border-gray-700"
               value={data.technical_reviewer}
               onChange={(e) =>

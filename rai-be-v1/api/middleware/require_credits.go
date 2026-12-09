@@ -13,7 +13,7 @@ import (
 // Must be applied AFTER RequireAuth middleware so that authUser is available in context.
 //
 // Credit system:
-// - Users start with 18 credits
+// - Users start with 100 credits
 // - Most operations (report generation, file analysis) cost 9 credits
 // - Credits are purchased via Stripe integration
 // - Operations are atomic: if cost is too high, operation fails before any database changes

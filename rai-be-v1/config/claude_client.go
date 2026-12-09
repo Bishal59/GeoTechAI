@@ -1,5 +1,7 @@
 package config
 
+/*
+// Claude client is commented out because report generation now uses OpenAI exclusively.
 import (
 	"bytes"
 	"encoding/base64"
@@ -227,3 +229,4 @@ func ClaudeDocumentCompletion(prompt string, pdfPaths []string) (string, error) 
 
 	return strings.TrimSpace(output.String()), nil
 }
+*/

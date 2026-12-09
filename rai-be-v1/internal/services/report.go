@@ -29,6 +29,7 @@ import (
 
 	"code.sajari.com/docconv/v2"
 	openai "github.com/openai/openai-go/v2"
+	"github.com/openai/openai-go/v2/responses"
 	"github.com/otiai10/gosseract/v2"
 )
 
@@ -1684,11 +1685,25 @@ Here is the raw extracted text from the lab report PDFs:
 </lab_report_text>
 `, "{{RAW_PDF_TEXT}}", rawText)
 
-	raw, err := config.ClaudeTextCompletion(prompt)
+	// Claude implementation commented out — using OpenAI instead:
+	// raw, err := config.ClaudeTextCompletion(prompt)
+	// if err != nil {
+	// 	log.Printf("[REPORT] fallback lab Claude call failed: %v", err)
+	// 	return ""
+	// }
+
+	resp, err := chatCompletionWithFallback(context.Background(), "fallback-lab-html", []openai.ChatCompletionMessageParamUnion{
+		openai.UserMessage(prompt),
+	})
 	if err != nil {
-		log.Printf("[REPORT] fallback lab Claude call failed: %v", err)
+		log.Printf("[REPORT] fallback lab OpenAI call failed: %v", err)
 		return ""
 	}
+	if len(resp.Choices) == 0 {
+		log.Printf("[REPORT] fallback lab OpenAI returned no choices")
+		return ""
+	}
+	raw := strings.TrimSpace(resp.Choices[0].Message.Content)
 
 	raw = strings.TrimPrefix(raw, "```html")
 	raw = strings.TrimPrefix(raw, "```")
@@ -1837,9 +1852,16 @@ Data mapping:
 
 Please extract the necessary information from the attached PDF documents.`
 
-	raw, err := config.ClaudeDocumentCompletion(prompt, pdfPaths)
+	// Claude implementation commented out — using OpenAI Responses API instead:
+	// raw, err := config.ClaudeDocumentCompletion(prompt, pdfPaths)
+	// if err != nil {
+	// 	log.Printf("[REPORT] fallback lab document Claude call failed: %v", err)
+	// 	return ""
+	// }
+
+	raw, err := openAIDocumentCompletion(prompt, pdfPaths)
 	if err != nil {
-		log.Printf("[REPORT] fallback lab document Claude call failed: %v", err)
+		log.Printf("[REPORT] fallback lab document OpenAI call failed: %v", err)
 		return ""
 	}
 
@@ -1854,6 +1876,78 @@ Please extract the necessary information from the attached PDF documents.`
 	}
 	log.Printf("[REPORT] fallback lab AI returned HTML with %d chars", len(raw))
 	return raw
+}
+
+func openAIDocumentCompletion(prompt string, pdfPaths []string) (string, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+	defer cancel()
+
+	client := config.NewChatGPTClient()
+	var contentList responses.ResponseInputMessageContentListParam
+	var uploadedIDs []string
+
+	defer func() {
+		for _, id := range uploadedIDs {
+			_, _ = client.Files.Delete(context.Background(), id)
+		}
+	}()
+
+	for _, path := range pdfPaths {
+		f, err := os.Open(path)
+		if err != nil {
+			return "", fmt.Errorf("open pdf file %s: %w", path, err)
+		}
+		up, err := client.Files.New(ctx, openai.FileNewParams{
+			File:    openai.File(f, filepath.Base(path), "application/pdf"),
+			Purpose: openai.FilePurposeAssistants,
+		})
+		_ = f.Close()
+		if err != nil {
+			return "", fmt.Errorf("upload pdf file %s to openai: %w", path, err)
+		}
+		uploadedIDs = append(uploadedIDs, up.ID)
+		contentList = append(contentList, responses.ResponseInputContentUnionParam{
+			OfInputFile: &responses.ResponseInputFileParam{
+				FileID: openai.String(up.ID),
+				Type:   "input_file",
+			},
+		})
+	}
+
+	contentList = append(contentList, responses.ResponseInputContentUnionParam{
+		OfInputText: &responses.ResponseInputTextParam{
+			Text: prompt,
+			Type: "input_text",
+		},
+	})
+
+	input := responses.ResponseNewParamsInputUnion{
+		OfInputItemList: responses.ResponseInputParam{
+			responses.ResponseInputItemParamOfMessage(contentList, "user"),
+		},
+	}
+
+	var lastErr error
+	for i, model := range reportChatModelCandidates() {
+		resp, err := client.Responses.New(ctx, responses.ResponseNewParams{
+			Model: string(model),
+			Input: input,
+		})
+		if err == nil {
+			if i > 0 {
+				log.Printf("[fallback-lab-doc] fell back to OpenAI model=%s", model)
+			}
+			return strings.TrimSpace(resp.OutputText()), nil
+		}
+
+		lastErr = err
+		if !isModelNotFoundError(err) {
+			return "", fmt.Errorf("openai document request failed: %w", err)
+		}
+		log.Printf("[fallback-lab-doc] OpenAI model unavailable model=%s: %v", model, err)
+	}
+
+	return "", lastErr
 }
 
 func renderLabTablesHTML(records []*LabRecord) string {

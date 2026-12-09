@@ -14,7 +14,7 @@ import (
 // Key fields:
 // - Email: Unique identifier for login (case-insensitive)
 // - PasswordHash: bcrypt hash of password (never stored plain text)
-// - Credits: Remaining credits for premium operations (starts at 18)
+// - Credits: Remaining credits for premium operations (starts at 100)
 // - IsActive: Account activation status (set after email verification)
 // - Role & IsAdmin: Authorization flags for access control
 // - Feature flags: GeotechReport, PdfAnnotator (determined by company subscription)
@@ -31,7 +31,7 @@ type User struct {
 	CompanyID           uint       `json:"company_id"`
 	Company             Company    `gorm:"foreignKey:CompanyID" json:"company"`   // User's organization
 	TermsAcceptedAt     *time.Time `gorm:"default:null" json:"terms_accepted_at"` // Audit trail for compliance
-	Credits             int        `gorm:"default:18" json:"credits"`             // Premium operation budget
+	Credits             int        `gorm:"default:100" json:"credits"`            // Premium operation budget
 	Role                string     `gorm:"default:'user'" json:"role"`            // 'user', 'admin'
 	IsAdmin             bool       `gorm:"default:false" json:"is_admin"`         // Admin privilege flag
 	GeotechReport       bool       `gorm:"default:false" json:"geotech_report"`   // Feature flag

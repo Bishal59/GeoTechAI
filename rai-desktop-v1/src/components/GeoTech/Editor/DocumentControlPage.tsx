@@ -334,7 +334,7 @@ export function DocumentControlPage({
       {/* Footer Section */}
       <div className="mt-auto pt-12 pb-8 text-[11px] leading-relaxed">
         <div className="font-bold mb-1">
-          {companyName} | ABN {abn} | ACN {acn}
+          {companyName} | PAN {abn} | Registration No. {acn}
         </div>
         {address &&
           address

@@ -66,7 +66,7 @@ export function StepTwo({
           </Label>
           <Input
             id="fullName"
-            placeholder="John Doe"
+            placeholder="Aarav Shrestha"
             value={fullName}
             onChange={(e) => onFullNameChange(e.target.value)}
             autoFocus

@@ -830,7 +830,7 @@ function buildDocControlChildren(
       spacing: { before: 0, after: 60 },
       children: [
         new TextRun({
-          text: `${cName} | ABN ${dc.abn ?? ""} | ACN ${dc.acn ?? ""}`,
+          text: `${cName} | PAN ${dc.abn ?? ""} | Registration No. ${dc.acn ?? ""}`,
           font: "Arial",
           size: 16, // 11px
           bold: true,

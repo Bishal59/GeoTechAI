@@ -33,7 +33,7 @@ export function StepOne({ value, onChange, onNext }: StepOneProps) {
           </Label>
           <Input
             id="orgName"
-            placeholder="Abc Inc."
+            placeholder="Himalayan GeoConsult Pvt. Ltd."
             value={value}
             onChange={(e) => onChange(e.target.value)}
             autoFocus

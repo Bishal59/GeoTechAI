@@ -332,7 +332,7 @@ export default function ReportSettings() {
                       </Label>
                       <Input
                         id="company_name"
-                        placeholder="Acme Engineering Pty Ltd"
+                        placeholder="Himalayan GeoTech Consultancy Pvt. Ltd."
                         value={formData.company_name}
                         onChange={handleInputChange}
                         className="bg-muted/30 border-gray-700 focus:ring-2 focus:ring-primary/20"
@@ -343,11 +343,11 @@ export default function ReportSettings() {
                         htmlFor="abn_number"
                         className="text-sm font-semibold"
                       >
-                        ABN Number
+                        PAN Number
                       </Label>
                       <Input
                         id="abn_number"
-                        placeholder="51 824 753 556"
+                        placeholder="601234567"
                         value={formData.abn_number}
                         onChange={handleInputChange}
                         className="bg-muted/30 border-gray-700 focus:ring-2 focus:ring-primary/20"
@@ -358,11 +358,11 @@ export default function ReportSettings() {
                         htmlFor="acn_number"
                         className="text-sm font-semibold"
                       >
-                        ACN Number
+                        Registration Number
                       </Label>
                       <Input
                         id="acn_number"
-                        placeholder="824 753 556"
+                        placeholder="123456/078/079"
                         value={formData.acn_number}
                         onChange={handleInputChange}
                         className="bg-muted/30 border-gray-700 focus:ring-2 focus:ring-primary/20"
@@ -375,7 +375,7 @@ export default function ReportSettings() {
                       <Input
                         id="email"
                         type="email"
-                        placeholder="contact@company.com"
+                        placeholder="info@company.com.np"
                         value={formData.email}
                         onChange={handleInputChange}
                         className="bg-muted/30 border-gray-700 focus:ring-2 focus:ring-primary/20"
@@ -387,7 +387,7 @@ export default function ReportSettings() {
                       </Label>
                       <Input
                         id="phone"
-                        placeholder="+61 2 9999 8888"
+                        placeholder="+977-1-4412345"
                         value={formData.phone}
                         onChange={handleInputChange}
                         className="bg-muted/30 border-gray-700 focus:ring-2 focus:ring-primary/20"
@@ -399,7 +399,7 @@ export default function ReportSettings() {
                       </Label>
                       <Input
                         id="fax"
-                        placeholder="+61 2 9999 7777"
+                        placeholder="+977-1-4412346"
                         value={formData.fax}
                         onChange={handleInputChange}
                         className="bg-muted/30 border-gray-700 focus:ring-2 focus:ring-primary/20"
@@ -414,7 +414,7 @@ export default function ReportSettings() {
                       </Label>
                       <Input
                         id="website"
-                        placeholder="www.company.com.au"
+                        placeholder="www.company.com.np"
                         value={formData.website}
                         onChange={handleInputChange}
                         className="bg-muted/30 border-gray-700 focus:ring-2 focus:ring-primary/20"
@@ -429,7 +429,7 @@ export default function ReportSettings() {
                       </Label>
                       <Input
                         id="address"
-                        placeholder="123 Main Street, Sydney NSW 2000"
+                        placeholder="Pulchowk, Lalitpur 44700, Nepal"
                         value={formData.address}
                         onChange={handleInputChange}
                         className="bg-muted/30 border-gray-700 focus:ring-2 focus:ring-primary/20"

@@ -721,7 +721,7 @@ export default function BoreholeMapSelector({
                     <input
                       type="number"
                       step="any"
-                      placeholder="-33.8688"
+                      placeholder="27.7172"
                       value={manualLat}
                       onChange={(e) => {
                         setManualLat(e.target.value);
@@ -735,7 +735,7 @@ export default function BoreholeMapSelector({
                     <input
                       type="number"
                       step="any"
-                      placeholder="151.2093"
+                      placeholder="85.3240"
                       value={manualLng}
                       onChange={(e) => {
                         setManualLng(e.target.value);
